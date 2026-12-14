@@ -615,7 +615,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy);box-
     return fetch(cfg.url, {
       method: 'POST', redirect: 'follow', signal: ctl ? ctl.signal : undefined,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // "simple request": tanpa preflight, Apps Script tidak mendukung OPTIONS
-      body: JSON.stringify({ token: cfg.token, name: item.name, json: item.json, html: item.html })
+      body: JSON.stringify({ action: item.action, token: cfg.token, name: item.name, json: item.json, html: item.html })
     }).then(function (res) { return res.text(); }).then(function (txt) {
       clearTimeout(timer);
       var j = null; try { j = JSON.parse(txt); } catch (e) { }
@@ -713,9 +713,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy);box-
   });
   $('testCfg').addEventListener('click', function () {
     readCfg(); cfgMsg('Menguji koneksi...', true);
-    var now = new Date();
-    send({ name: stamp(now) + '_tes-koneksi-web', json: JSON.stringify({ tes: true, waktu: now.toISOString(), pc: 'Form web HP' }), html: '<!DOCTYPE html><meta charset="utf-8"><title>Tes</title><p>Tes koneksi dari form web.</p>' })
-      .then(function (r) { cfgMsg(r.ok ? 'Terhubung. Token benar. (File tes ikut masuk ke daftar sebagai "tes koneksi", boleh dihapus.)' : r.msg, r.ok); });
+    send({ action: 'ping' }).then(function (r) {   // "ping" hanya memeriksa token, tidak menulis file apa pun ke Drive
+      if (r.ok) cfgMsg('Terhubung. Token benar.', true);
+      else if (/aksi tidak dikenal/i.test(r.msg || '')) cfgMsg('Cloud URL benar, tapi script di Google belum diperbarui (belum ada aksi ping). Tempel Code.gs terbaru lalu Deploy versi baru.', false);
+      else cfgMsg(r.msg, false);
+    });
   });
   var lastLink = '';
   function lnkMsg(t, ok) { $('lnkMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('lnkMsg').textContent = t; }

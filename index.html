@@ -3,74 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#09041c">
 <title>Input Servis - Ghuftha Computer</title>
 <style>
-:root{--bg:#e9edf3;--card:#fff;--ink:#0f172a;--muted:#5b6678;--line:#c5cedb;--acc:#2563eb;--btn:#047857;--bad:#b91c1c;--warn:#92400e;--okc:#047857;--field:#f3f5f9}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#162033;--ink:#f1f5f9;--muted:#9aa8bf;--line:#2b3a55;--acc:#5b93ff;--bad:#f87171;--warn:#fbbf24;--okc:#34d399;--field:#0f1829}}
-*{box-sizing:border-box}
-html{color-scheme:light dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
-header{background:#0f172a;color:#f8fafc;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+:root{
+  --bg:#09041c; --ink:#f5f2ff; --mut:#a9a6c9; --dim:#7a77a0;
+  --mag:#e040fb; --cy:#22d3ee; --vio:#8b5cf6;
+  --ok:#34d399; --bad:#fb7185; --amb:#fbbf24; --na:#94a3b8;
+  --card:rgba(255,255,255,.055); --bd:rgba(255,255,255,.13); --field:rgba(255,255,255,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden;line-height:1.45;font-size:16px;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-3;
+  background:
+    radial-gradient(900px 600px at 85% -10%,rgba(224,64,251,.28),transparent 60%),
+    radial-gradient(800px 600px at -10% 20%,rgba(34,211,238,.20),transparent 60%),
+    radial-gradient(900px 700px at 50% 120%,rgba(139,92,246,.30),transparent 60%),
+    linear-gradient(180deg,#0d0626,#09041c 55%,#060214);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:-2;opacity:.5;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+          mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);z-index:-2;opacity:.35;animation:float 14s ease-in-out infinite;pointer-events:none}
+.orb.a{width:340px;height:340px;background:var(--mag);top:8%;right:-90px}
+.orb.b{width:300px;height:300px;background:var(--cy);bottom:6%;left:-90px;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
+
+header{
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;
+  background:rgba(9,4,28,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--bd);
+}
 header .t{flex:1;min-width:0}
-header b{display:block;font-size:17px;letter-spacing:.3px}
-header small{color:#94a3b8;font-size:12px}
-.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;white-space:nowrap;border:1px solid #334155}
-.pill.ok{color:#6ee7b7;border-color:#065f46}.pill.wait{color:#fcd34d;border-color:#92400e}.pill.bad{color:#fca5a5;border-color:#7f1d1d}
-.gear{background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:10px;width:42px;height:42px;font-size:18px;cursor:pointer}
-main{max-width:560px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-h2{font-size:14px;margin:0 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
-label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.brand{font-weight:800;letter-spacing:.22em;font-size:14px;
+  background:linear-gradient(90deg,var(--mag),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+header small{display:block;font-weight:500;letter-spacing:.14em;font-size:10px;color:var(--mut)}
+.pill{font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 11px;border-radius:999px;white-space:nowrap;
+  color:var(--c,var(--na));background:color-mix(in srgb,var(--c,var(--na)) 16%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--na)) 45%,transparent)}
+.pill.ok{--c:var(--ok)}.pill.wait{--c:var(--amb)}.pill.bad{--c:var(--bad)}
+.gear{background:var(--field);border:1px solid var(--bd);color:var(--ink);border-radius:12px;width:42px;height:42px;font-size:18px;cursor:pointer;transition:.2s}
+.gear:hover{background:rgba(255,255,255,.14)}
+
+main{max-width:560px;margin:0 auto;padding:16px 14px}
+.glass{
+  background:var(--card);border:1px solid var(--bd);border-radius:22px;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.card{padding:18px;margin-bottom:16px;animation:up .6s both cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h2{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:10px;color:#fff}
+h2::before{content:'';width:28px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--mag),var(--cy));flex:none}
+h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--bd),transparent)}
+h2.sp{margin-top:24px}
+
+label{display:block;font-weight:700;font-size:13px;margin:16px 0 6px;color:var(--mut);letter-spacing:.03em}
 label:first-child{margin-top:0}
 label i{color:var(--bad);font-style:normal}
-input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:12px;min-height:46px}
+input,select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);
+  border:1.5px solid var(--bd);border-radius:12px;padding:12px;min-height:46px;transition:.2s
+}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+select option{background:#150a33;color:var(--ink)}
 textarea{resize:vertical;min-height:70px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.22)}
 .bad{border-color:var(--bad)!important}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* kolom kata sandi + tombol mata */
+.pw{position:relative}
+.pw input{padding-right:52px}
+.eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:10px;
+  background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center;transition:.2s}
+.eye:hover{color:var(--cy);background:rgba(255,255,255,.08)}
+.eye[aria-pressed="true"]{color:var(--cy)}
+.eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.eye .off{display:none}.eye[aria-pressed="true"] .on{display:none}.eye[aria-pressed="true"] .off{display:block}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:40px}
-.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 16px;min-height:50px;cursor:pointer;width:100%;background:var(--btn);color:#fff;font-size:16px}
-.btn.alt{background:var(--field);color:var(--ink);border:1.5px solid var(--line);font-weight:600}
-.btn:disabled{opacity:.55;cursor:default}
+.chip{font:inherit;font-size:14px;border:1.5px solid var(--bd);background:var(--field);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:40px;transition:.2s}
+.chip:hover{background:rgba(255,255,255,.13)}
+.chip[aria-pressed="true"]{background:linear-gradient(90deg,var(--mag),var(--vio) 55%,var(--cy));border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(224,64,251,.3)}
+
+.btn{
+  font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px 16px;min-height:50px;cursor:pointer;width:100%;font-size:15px;color:#fff;
+  background:linear-gradient(90deg,var(--mag),var(--vio) 55%,var(--cy));box-shadow:0 8px 26px rgba(224,64,251,.35);transition:.2s
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(224,64,251,.45)}
+.btn.alt{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--bd);box-shadow:none;font-weight:600}
+.btn.alt:hover{background:rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(139,92,246,.3)}
+.btn.sm{min-height:42px;padding:9px 14px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0}
+.hint b{color:var(--ink)}
 .msg{font-size:14px;margin-top:10px;white-space:pre-wrap}
-.msg.bad{color:var(--bad);border:0}.msg.ok{color:var(--okc)}
-.li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.msg.bad{color:var(--bad);border:0}.msg.ok{color:var(--ok)}
+
+/* antrean & riwayat */
+.li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--bd);font-size:14px}
 .li:first-of-type{border-top:0}
 .li span{min-width:0;overflow-wrap:anywhere}
-.li small{color:var(--muted);display:block}
-.mini{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#0f172a;color:#f8fafc;padding:12px 16px;border-radius:12px;max-width:92%;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.li small{color:var(--mut);display:block}
+.mini{font:inherit;font-size:13px;border:1px solid var(--bd);background:var(--field);color:var(--ink);border-radius:9px;padding:6px 11px;cursor:pointer}
+.mini:hover{background:rgba(255,255,255,.14)}
+
+/* tombol + kecil untuk menambah pilihan sendiri */
+.lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.lh label{margin:0}
+.plus{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--cy) 55%,transparent);background:rgba(34,211,238,.1);color:var(--cy);font:inherit;font-size:20px;line-height:1;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0 0 2px;transition:.2s}
+.plus:hover{background:rgba(34,211,238,.22);transform:scale(1.08)}
+.addbox{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}
+.addbox .btn{width:auto;padding:0 18px}
+.cwrap{display:inline-flex;align-items:stretch}
+.cwrap .chip{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0}
+.cx{border:1.5px solid var(--bd);border-left:1px solid var(--bd);background:var(--field);color:var(--bad);border-radius:0 999px 999px 0;padding:0 12px;cursor:pointer;font-weight:800;font-size:16px;min-height:40px}
+.cx:hover{background:rgba(251,113,133,.15)}
+
+/* hasil pengecekan */
+.grid{display:grid;gap:12px;margin-top:10px}
+.res{padding:14px 16px;border-radius:18px;position:relative;overflow:hidden}
+.res::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--na))}
+.st-1{--c:var(--ok)}.st-0{--c:var(--bad)}.st-2{--c:var(--na)}.st--1{--c:var(--amb)}
+.res .hd{display:flex;align-items:center;gap:12px}
+.ico{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(135deg,rgba(224,64,251,.30),rgba(34,211,238,.22));border:1px solid var(--bd)}
+.res .tt{flex:1;font-weight:700;font-size:15px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+.res .rm{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--field);color:var(--bad);font-size:18px;cursor:pointer;line-height:1}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.seg button{font:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;padding:9px 2px;min-height:40px;border-radius:10px;cursor:pointer;
+  color:var(--c);background:transparent;border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);transition:.15s}
+.seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent)}
+.seg .s1{--c:var(--ok)}.seg .s0{--c:var(--bad)}.seg .s2{--c:var(--na)}.seg .s-1{--c:var(--amb)}
+.res input.d{margin-top:10px;min-height:42px;font-size:14px;padding:9px 12px}
+.pick{margin-top:12px;padding:14px;border-radius:18px;border:1px dashed color-mix(in srgb,var(--cy) 50%,transparent);background:rgba(34,211,238,.05)}
+.pick .cust{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:12px}
+.pick .cust .btn{width:auto;padding:0 18px}
+.empty{padding:14px;text-align:center;color:var(--dim);font-size:13px;border:1px dashed var(--bd);border-radius:14px;margin-top:10px}
+
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);
+  background:rgba(20,10,50,.95);border:1px solid var(--bd);color:var(--ink);padding:12px 16px;border-radius:14px;max-width:92%;
+  font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="orb a"></div><div class="orb b"></div>
 <header>
-  <div class="t"><b>INPUT SERVIS</b><small id="brand">Ghuftha Computer</small></div>
+  <div class="t"><div class="brand">INPUT SERVIS</div><small id="brand">Ghuftha Computer</small></div>
   <span class="pill" id="pill">...</span>
   <button class="gear" id="gear" type="button" aria-label="Pengaturan">&#9881;</button>
 </header>
 
 <main>
-  <section class="card" id="unlock" hidden>
+  <section class="glass card" id="unlock" hidden>
     <h2>Pasang pengaturan dari link</h2>
-    <label for="upw" style="margin-top:0">Kata sandi link</label>
-    <input id="upw" type="password" autocomplete="off" placeholder="dari orang yang mengirim link">
-    <button class="btn" id="doUnlock" type="button" style="margin-top:12px">Buka &amp; pasang</button>
+    <label for="upw">Kata sandi link</label>
+    <div class="pw">
+      <input id="upw" type="password" autocomplete="off" placeholder="dari orang yang mengirim link">
+      <button class="eye" type="button" data-eye="upw" aria-pressed="false" aria-label="Tampilkan kata sandi">
+        <svg class="on" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="off" viewBox="0 0 24 24"><path d="M17.9 17.9A10.6 10.6 0 0 1 12 19C5.5 19 1.5 12 1.5 12a18.5 18.5 0 0 1 4.6-5.4M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10.5 7 10.5 7a18.6 18.6 0 0 1-2.2 3.1M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg>
+      </button>
+    </div>
+    <button class="btn" id="doUnlock" type="button" style="margin-top:14px">Buka &amp; pasang</button>
     <div class="msg" id="unMsg" role="alert"></div>
   </section>
 
-  <section class="card" id="setup" hidden>
+  <section class="glass card" id="setup" hidden>
     <h2>Pengaturan (sekali saja per HP)</h2>
     <label for="url">Cloud URL</label>
     <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec">
     <label for="tok">Token</label>
-    <input id="tok" type="password" autocomplete="off" placeholder="sama dengan CloudToken di CekServis">
+    <div class="pw">
+      <input id="tok" type="password" autocomplete="off" placeholder="sama dengan CloudToken di CekServis">
+      <button class="eye" type="button" data-eye="tok" aria-pressed="false" aria-label="Tampilkan token">
+        <svg class="on" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="off" viewBox="0 0 24 24"><path d="M17.9 17.9A10.6 10.6 0 0 1 12 19C5.5 19 1.5 12 1.5 12a18.5 18.5 0 0 1 4.6-5.4M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10.5 7 10.5 7a18.6 18.6 0 0 1-2.2 3.1M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg>
+      </button>
+    </div>
     <p class="hint">Isi persis sama dengan <b>CloudUrl</b> dan <b>CloudToken</b> di CekServis.cs (bukan token baca).</p>
     <div class="btns">
       <button class="btn" id="saveCfg" type="button">Simpan</button>
@@ -78,9 +203,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
     </div>
     <div class="msg" id="cfgMsg" role="status"></div>
 
-    <h2 style="margin-top:22px">Bagikan ke HP lain</h2>
-    <label for="pw" style="margin-top:0">Kata sandi link (min. 8 karakter)</label>
-    <input id="pw" type="password" autocomplete="new-password" placeholder="dikirim terpisah dari link">
+    <h2 class="sp">Bagikan ke HP lain</h2>
+    <label for="pw">Kata sandi link (min. 8 karakter)</label>
+    <div class="pw">
+      <input id="pw" type="password" autocomplete="new-password" placeholder="dikirim terpisah dari link">
+      <button class="eye" type="button" data-eye="pw" aria-pressed="false" aria-label="Tampilkan kata sandi">
+        <svg class="on" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="off" viewBox="0 0 24 24"><path d="M17.9 17.9A10.6 10.6 0 0 1 12 19C5.5 19 1.5 12 1.5 12a18.5 18.5 0 0 1 4.6-5.4M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10.5 7 10.5 7a18.6 18.6 0 0 1-2.2 3.1M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg>
+      </button>
+    </div>
     <div class="btns">
       <button class="btn alt" id="mkLink" type="button">Buat &amp; salin link</button>
       <button class="btn alt" id="shLink" type="button">Bagikan</button>
@@ -90,7 +221,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
     <div class="msg" id="lnkMsg" role="status"></div>
   </section>
 
-  <form class="card" id="f" novalidate autocomplete="off">
+  <form class="glass card" id="f" novalidate autocomplete="off">
     <div class="row">
       <div>
         <label for="cabang" style="margin-top:0">Cabang</label>
@@ -111,25 +242,48 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
     <label for="unit">Merek / tipe laptop <i>*</i></label>
     <input id="unit" type="text" autocapitalize="characters" maxlength="80" placeholder="contoh: ASUS X441BA">
 
-    <label for="ker">Kerusakan <i>*</i></label>
+    <div class="lh"><label for="ker">Kerusakan <i>*</i></label><button class="plus" type="button" data-plus="ker" aria-label="Tambah pilihan kerusakan baru" title="Tambah pilihan baru">+</button></div>
+    <div class="addbox" id="addKer" hidden>
+      <input id="aKer" type="text" maxlength="60" placeholder="Pilihan kerusakan baru" aria-label="Pilihan kerusakan baru">
+      <button class="btn sm" type="button" data-addok="ker">Tambah</button>
+    </div>
     <div class="chips" id="kerChips"></div>
     <textarea id="ker" rows="2" maxlength="300" placeholder="Tambahan lain (opsional kalau sudah pilih di atas)" style="margin-top:8px"></textarea>
 
-    <label for="kond">Kondisi unit saat diterima</label>
+    <div class="lh"><label for="kond">Kondisi unit saat diterima</label><button class="plus" type="button" data-plus="kond" aria-label="Tambah pilihan kondisi baru" title="Tambah pilihan baru">+</button></div>
+    <div class="addbox" id="addKond" hidden>
+      <input id="aKond" type="text" maxlength="60" placeholder="Pilihan kondisi baru" aria-label="Pilihan kondisi baru">
+      <button class="btn sm" type="button" data-addok="kond">Tambah</button>
+    </div>
     <div class="chips" id="kondChips"></div>
     <textarea id="kond" rows="2" maxlength="300" placeholder="Catatan kondisi / kelengkapan lain (opsional)" style="margin-top:8px"></textarea>
+
+    <h2 class="sp">Hasil pengecekan</h2>
+    <div class="grid" id="cList"></div>
+    <button class="btn alt sm" id="cAdd" type="button" style="margin-top:12px">+ Tambah hasil pengecekan</button>
+    <div class="pick" id="pick" hidden>
+      <div class="chips" id="pickChips" style="margin-top:0"></div>
+      <div class="cust">
+        <input id="cName" type="text" maxlength="40" placeholder="Atau tulis nama pengecekan lain" aria-label="Nama pengecekan lain">
+        <button class="btn sm" id="cCustom" type="button">Tambah</button>
+      </div>
+      <div class="btns" style="margin-top:12px">
+        <button class="btn alt sm" id="cAll" type="button">Tambah semua</button>
+        <button class="btn alt sm" id="cClose" type="button">Tutup</button>
+      </div>
+    </div>
 
     <div class="msg" id="formMsg" role="alert"></div>
     <button class="btn" id="send" type="submit" style="margin-top:16px">KIRIM KE SERVER</button>
   </form>
 
-  <section class="card" id="qCard" hidden>
+  <section class="glass card" id="qCard" hidden>
     <h2>Menunggu terkirim <span id="qN"></span></h2>
     <div id="qList"></div>
     <button class="btn alt" id="retry" type="button" style="margin-top:10px">Kirim ulang sekarang</button>
   </section>
 
-  <section class="card" id="hCard" hidden>
+  <section class="glass card" id="hCard" hidden>
     <h2>Terkirim dari HP ini</h2>
     <div id="hList"></div>
   </section>
@@ -142,6 +296,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
   var BRAND = 'Ghuftha Computer';
   var KER_CHIPS = ['Mati total', 'Tidak bisa charge', 'Layar bergaris / blank', 'Lemot / hang', 'Bootloop / tidak masuk Windows', 'Panas / kipas bising', 'Keyboard / touchpad error', 'Baterai drop', 'Install ulang'];
   var KOND_CHIPS = ['Mulus', 'Ada baret / lecet', 'Layar retak', 'Engsel longgar / patah', 'Baut hilang', 'Bekas cairan', 'Dengan charger', 'Tanpa charger', 'Dengan tas', 'Baterai terpasang'];
+  var STD = [['kb', 'Keyboard'], ['cam', 'Kamera'], ['spk', 'Speaker'], ['mic', 'Mikrofon'], ['tp', 'Touchpad'], ['lcd', 'Layar / LCD'], ['tch', 'Touchscreen'], ['bat', 'Baterai'], ['ssd', 'Penyimpanan (SSD/HDD)']];
+  var ICON = { kb: '⌨️', cam: '📷', spk: '🔊', mic: '🎙️', tp: '🖱️', lcd: '🖥️', fis: '🧰', tch: '👆', bat: '🔋', ssd: '💾' };
+  var SN = { '1': 'LULUS', '0': 'BERMASALAH', '2': 'TIDAK ADA', '-1': 'BELUM DICEK' };
+  var SB = { '1': 'Lulus', '0': 'Masalah', '2': 'Tidak ada', '-1': 'Belum' };
+  var SORDER = [1, 0, 2, -1];
 
   var mem = {};
   function sget(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return k in mem ? mem[k] : d; } }
@@ -153,6 +312,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   $('brand').textContent = BRAND;
+
+  // ---- tombol mata (lihat / sembunyikan kata sandi) ----
+  Array.prototype.forEach.call(document.querySelectorAll('[data-eye]'), function (b) {
+    b.addEventListener('click', function () {
+      var inp = $(b.getAttribute('data-eye')), show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      b.setAttribute('aria-pressed', show ? 'true' : 'false');
+      b.setAttribute('aria-label', show ? 'Sembunyikan' : 'Tampilkan');
+      inp.focus();
+    });
+  });
 
   // ---- link setup terenkripsi: #e=<base64url(versi|salt|iv|ciphertext)>, AES-256-GCM + PBKDF2-SHA256 ----
   var ITER = 310000, pendingEnc = '';
@@ -191,53 +361,124 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
   var cfg = { url: sget('cs_url', ''), token: sget('cs_token', '') };
 
   // ---- chips ----
-  function Chips(boxId, list, onChange) {
+  // base = pilihan bawaan; pilihan tambahan buatan sendiri disimpan di HP (localStorage) dengan kunci "key"
+  function Chips(boxId, base, key, onChange) {
     var box = $(boxId), sel = {};
-    list.forEach(function (t) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.textContent = t; b.setAttribute('aria-pressed', 'false');
-      b.addEventListener('click', function () { sel[t] = !sel[t]; b.setAttribute('aria-pressed', sel[t] ? 'true' : 'false'); onChange(); });
-      box.appendChild(b);
-    });
+    function mine() { var a = jget(key, []); return Array.isArray(a) ? a : []; }
+    function all() { return base.concat(mine().filter(function (t) { return base.indexOf(t) < 0; })); }
+    function draw() {
+      box.innerHTML = '';
+      all().forEach(function (t) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.textContent = t; b.setAttribute('aria-pressed', sel[t] ? 'true' : 'false');
+        b.addEventListener('click', function () { sel[t] = !sel[t]; b.setAttribute('aria-pressed', sel[t] ? 'true' : 'false'); onChange(); });
+        if (base.indexOf(t) >= 0) { box.appendChild(b); return; }
+        var w = document.createElement('span'); w.className = 'cwrap';
+        var x = document.createElement('button'); x.type = 'button'; x.className = 'cx'; x.textContent = '×'; x.setAttribute('aria-label', 'Hapus pilihan ' + t);
+        x.addEventListener('click', function () {
+          if (!confirm('Hapus pilihan "' + t + '" dari daftar?')) return;
+          jset(key, mine().filter(function (m) { return m !== t; })); delete sel[t]; draw(); onChange();
+        });
+        w.appendChild(b); w.appendChild(x); box.appendChild(w);
+      });
+    }
+    draw();
     return {
-      get: function () { return list.filter(function (t) { return sel[t]; }); },
-      set: function (arr) { sel = {}; (arr || []).forEach(function (t) { sel[t] = true; }); Array.prototype.forEach.call(box.children, function (b) { b.setAttribute('aria-pressed', sel[b.textContent] ? 'true' : 'false'); }); }
+      get: function () { return all().filter(function (t) { return sel[t]; }); },
+      set: function (arr) { sel = {}; (arr || []).forEach(function (t) { sel[t] = true; }); draw(); },
+      add: function (txt) {
+        txt = String(txt || '').trim(); if (!txt) return false;
+        var ex = all().filter(function (t) { return t.toLowerCase() === txt.toLowerCase(); })[0];
+        if (ex) { sel[ex] = true; } else { var c = mine(); c.push(txt); jset(key, c); sel[txt] = true; }
+        draw(); onChange(); return true;
+      }
     };
   }
-  var kerC = Chips('kerChips', KER_CHIPS, saveDraft), kondC = Chips('kondChips', KOND_CHIPS, saveDraft);
+  var kerC = Chips('kerChips', KER_CHIPS, 'cs_ker_x', saveDraft), kondC = Chips('kondChips', KOND_CHIPS, 'cs_kond_x', saveDraft);
+  [['ker', kerC, 'addKer', 'aKer'], ['kond', kondC, 'addKond', 'aKond']].forEach(function (g) {
+    var box = $(g[2]), inp = $(g[3]);
+    function add() { if (kerOrKond(g[1], inp)) { inp.value = ''; inp.focus(); } else inp.focus(); }
+    function kerOrKond(c, i) { return c.add(i.value); }
+    document.querySelector('[data-plus="' + g[0] + '"]').addEventListener('click', function () { box.hidden = !box.hidden; if (!box.hidden) inp.focus(); });
+    document.querySelector('[data-addok="' + g[0] + '"]').addEventListener('click', add);
+    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); add(); } });
+  });
+
+  // ---- hasil pengecekan ----
+  var checks = [];
+  function rand() { return Math.random().toString(36).replace(/[^a-z0-9]/g, '').substring(0, 4) || 'x'; }
+  function hasCheck(k) { return checks.some(function (c) { return c.k === k; }); }
+  function renderChecks() {
+    $('cList').innerHTML = checks.length ? checks.map(function (c, i) {
+      return '<div class="glass res st-' + c.s + '"><div class="hd"><div class="ico">' + (ICON[c.k] || '✔️') + '</div><div class="tt">' + esc(c.t) + '</div>' +
+        '<button class="rm" type="button" data-rm="' + i + '" aria-label="Hapus ' + esc(c.t) + '">&times;</button></div>' +
+        '<div class="seg">' + SORDER.map(function (s) { return '<button type="button" class="s' + s + '" data-i="' + i + '" data-s="' + s + '" aria-pressed="' + (c.s === s ? 'true' : 'false') + '">' + SB[s] + '</button>'; }).join('') + '</div>' +
+        '<input class="d" type="text" maxlength="200" data-d="' + i + '" placeholder="Keterangan (opsional)" value="' + esc(c.d || '') + '"></div>';
+    }).join('') : '<div class="empty">Belum ada hasil pengecekan. Ketuk tombol di bawah untuk menambah.</div>';
+    var left = STD.filter(function (x) { return !hasCheck(x[0]); });
+    $('pickChips').innerHTML = left.length ? left.map(function (x) { return '<button type="button" class="chip" data-add="' + x[0] + '">' + (ICON[x[0]] || '') + ' ' + esc(x[1]) + '</button>'; }).join('') : '<span class="hint" style="margin:0">Semua pengecekan standar sudah ditambahkan.</span>';
+    $('cAll').disabled = !left.length;
+  }
+  function addCheck(k, t) { if (k && hasCheck(k)) return; checks.push({ k: k, t: t, s: -1, d: '' }); renderChecks(); saveDraft(); }
+  $('cAdd').addEventListener('click', function () { $('pick').hidden = !$('pick').hidden; });
+  $('cClose').addEventListener('click', function () { $('pick').hidden = true; });
+  $('pickChips').addEventListener('click', function (ev) {
+    var k = ev.target.getAttribute && ev.target.getAttribute('data-add'); if (!k) return;
+    STD.forEach(function (x) { if (x[0] === k) addCheck(x[0], x[1]); });
+  });
+  $('cAll').addEventListener('click', function () { STD.forEach(function (x) { if (!hasCheck(x[0])) checks.push({ k: x[0], t: x[1], s: -1, d: '' }); }); renderChecks(); saveDraft(); });
+  function addCustom() {
+    var n = $('cName').value.trim(); if (!n) { $('cName').focus(); return; }
+    checks.push({ k: 'x' + rand(), t: n, s: -1, d: '' }); $('cName').value = ''; renderChecks(); saveDraft();
+  }
+  $('cCustom').addEventListener('click', addCustom);
+  $('cName').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); addCustom(); } });
+  $('cList').addEventListener('click', function (ev) {
+    var t = ev.target, rm = t.getAttribute && t.getAttribute('data-rm'), s = t.getAttribute && t.getAttribute('data-s');
+    if (rm !== null && rm !== undefined && rm !== '') { checks.splice(parseInt(rm, 10), 1); renderChecks(); saveDraft(); return; }
+    if (s !== null && s !== undefined && s !== '') { var i = parseInt(t.getAttribute('data-i'), 10); if (checks[i]) { checks[i].s = parseInt(s, 10); renderChecks(); saveDraft(); } }
+  });
+  $('cList').addEventListener('input', function (ev) {
+    var d = ev.target.getAttribute && ev.target.getAttribute('data-d'); if (d === null || d === undefined) return;
+    var c = checks[parseInt(d, 10)]; if (c) { c.d = ev.target.value; saveDraft(); }
+  });
 
   // ---- draft & pengaturan yang diingat ----
   function saveDraft() {
-    jset('cs_draft', { cust: $('cust').value, hp: $('hp').value, unit: $('unit').value, ker: $('ker').value, kond: $('kond').value, kerC: kerC.get(), kondC: kondC.get() });
+    jset('cs_draft', { cust: $('cust').value, hp: $('hp').value, unit: $('unit').value, ker: $('ker').value, kond: $('kond').value, kerC: kerC.get(), kondC: kondC.get(), checks: checks });
   }
   function loadDraft() {
     var d = jget('cs_draft', null); if (!d) return;
     $('cust').value = d.cust || ''; $('hp').value = d.hp || ''; $('unit').value = d.unit || ''; $('ker').value = d.ker || ''; $('kond').value = d.kond || '';
     kerC.set(d.kerC); kondC.set(d.kondC);
+    checks = (d.checks || []).filter(function (c) { return c && c.t; });
   }
   function clearForm() {
     ['cust', 'hp', 'unit', 'ker', 'kond'].forEach(function (i) { $(i).value = ''; $(i).classList.remove('bad'); });
-    kerC.set([]); kondC.set([]); sset('cs_draft', '');
+    kerC.set([]); kondC.set([]); checks = []; renderChecks(); sset('cs_draft', '');
   }
   ['cust', 'hp', 'unit', 'ker', 'kond'].forEach(function (i) { $(i).addEventListener('input', function () { $(i).classList.remove('bad'); saveDraft(); }); });
   $('cabang').value = sget('cs_cabang', ''); $('tek').value = sget('cs_teknisi', '');
   $('cabang').addEventListener('change', function () { sset('cs_cabang', $('cabang').value); });
   $('tek').addEventListener('input', function () { sset('cs_teknisi', $('tek').value.trim()); });
-  loadDraft();
+  loadDraft(); renderChecks();
 
   // ---- membuat laporan ----
   function split(s) { return s.split(/[;\n]+/).map(function (x) { return x.trim(); }).filter(Boolean); }
   function safe(s) { s = String(s || '').replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^_+|_+$/g, ''); return s.length > 40 ? s.substring(0, 40) : s; }
   function stamp(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes()); }
-  function rand() { return Math.random().toString(36).replace(/[^a-z0-9]/g, '').substring(0, 4) || 'x'; }
 
   function receipt(e) {
     function row(k, v) { return v ? '<tr><th>' + k + '</th><td>' + esc(v).replace(/\n/g, '<br>') + '</td></tr>' : ''; }
-    var kond = e.hasil.length ? e.hasil[0].d : '';
+    var kond = '', cek = [];
+    e.hasil.forEach(function (r) {
+      if (r.k === 'fis') kond = r.d;
+      else cek.push(r.t + ': ' + (SN[String(r.s)] || '') + (r.d ? ' (' + r.d + ')' : ''));
+    });
     return '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tanda terima servis</title>' +
       '<style>body{font-family:"Segoe UI",Arial,sans-serif;background:#eef1f6;color:#0f172a;margin:0;padding:16px}.c{max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.12)}h1{font-size:18px;margin:0 0 2px}small{color:#5b6678}table{width:100%;border-collapse:collapse;margin-top:14px}th{text-align:left;width:34%;color:#5b6678;font-weight:600;padding:8px 8px 8px 0;vertical-align:top;border-top:1px solid #e2e8f0}td{padding:8px 0;border-top:1px solid #e2e8f0}</style></head><body><div class="c">' +
       '<h1>Tanda Terima Servis</h1><small>' + esc(BRAND) + ' &middot; diinput lewat HP</small><table>' +
-      row('Tanggal', e.tgl) + row('Cabang', e.cabang) + row('Teknisi', e.oleh) + row('Customer', e.cust) + row('No. HP', e.hp) + row('Unit', e.unit) + row('Kerusakan', e.kerusakan) + row('Kondisi', kond) +
+      row('Tanggal', e.tgl) + row('Cabang', e.cabang) + row('Teknisi', e.oleh) + row('Customer', e.cust) + row('No. HP', e.hp) + row('Unit', e.unit) + row('Kerusakan', e.kerusakan) + row('Kondisi', kond) + row('Hasil cek', cek.join('\n')) +
       '</table></div></body></html>';
   }
 
@@ -247,11 +488,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
     var kondList = kondC.get(), free = $('kond').value.trim();
     var kond = kondList.join(', ') + (free ? (kondList.length ? '. ' : '') + free : '');
     var tek = $('tek').value.trim();
+    var hasil = kond ? [{ k: 'fis', t: 'Kondisi Fisik dan Kelengkapan', s: -1, d: 'Kondisi saat diterima: ' + kond }] : [];
+    checks.forEach(function (c) { hasil.push({ k: c.k, t: c.t, s: c.s, d: (c.d || '').trim() }); });
     var e = {
       tgl: stamp(now).replace('_', ' ').replace(/(\d{2})(\d{2})$/, '$1:$2'),
       cust: $('cust').value.trim(), hp: $('hp').value.trim(), cabang: $('cabang').value,
       kerusakan: kerList.join('\n'), oleh: tek, teknisi: tek, unit: $('unit').value.trim(), sn: '',
-      spek: [], hasil: kond ? [{ k: 'fis', t: 'Kondisi Fisik dan Kelengkapan', s: -1, d: 'Kondisi saat diterima: ' + kond }] : [],
+      spek: [], hasil: hasil,
       catatan: '', no: 1, sumber: 'web'
     };
     var name = stamp(now) + '_nW_' + rand() + (safe(e.unit) ? '_' + safe(e.unit) : '');

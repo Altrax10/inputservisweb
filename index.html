@@ -35,16 +35,14 @@ header small{display:block;font-size:12px;color:var(--mut)}
 .pill::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
 .pill.wait::before{animation:blink 1.2s ease-in-out infinite}
 .pill.ok{--c:var(--ok)}.pill.wait{--c:var(--amb)}.pill.bad{--c:var(--bad)}
-.gear{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--sheet);display:grid;place-items:center;box-shadow:var(--sh);transition:transform .35s var(--spring)}
-.gear:hover{transform:rotate(60deg)}.gear:active{transform:scale(.92)}
-.gear svg,.eye svg,.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eye svg,.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 main{max-width:520px;margin:0 auto;padding:4px 14px}
 .hero{padding:18px 6px 22px}
 h1{font-family:Poppins,system-ui,sans-serif;font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
 h1 span{display:inline-block;animation:word .9s var(--ease) both;animation-delay:calc(var(--w)*100ms + 100ms)}
 .hero p{color:var(--mut);font-size:14px;margin-top:8px;max-width:36ch;animation:rise .7s var(--ease) .45s both}
 .sheet{background:var(--sheet);border-radius:26px;box-shadow:var(--sh);padding:22px 20px;margin-bottom:14px}
-#unlock,#setup,#qCard,#hCard,.addbox,.pick{animation:drop .35s var(--ease)}
+#masuk,#qCard,#hCard,.addbox,.pick{animation:drop .35s var(--ease)}
 .sec+.sec{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
 .rv{animation:rise .6s var(--ease) both;animation-delay:calc(var(--n,0)*70ms + 150ms)}
 h2{font-family:Poppins,system-ui,sans-serif;font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:12px}
@@ -65,6 +63,8 @@ input.bad,select.bad,textarea.bad{border-color:var(--bad)!important;animation:sh
 .fe{display:block;font-size:13px;color:var(--bad);margin-top:6px}.fe:empty{display:none}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pw{position:relative}.pw input{padding-right:54px}
+#pin{font-size:26px;letter-spacing:.42em;text-align:center;padding-left:54px}#pin::placeholder{letter-spacing:.42em}
+.kunci main>*:not(.hero):not(#masuk),.kunci .prog,.kunci #sub{display:none!important}
 .eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--mut);display:grid;place-items:center;transition:color .2s,background-color .2s}
 .eye:hover,.eye[aria-pressed="true"]{color:var(--pri)}
 .eye .off{display:none}.eye[aria-pressed="true"] .on{display:none}.eye[aria-pressed="true"] .off{display:block}
@@ -162,7 +162,6 @@ select option{background:#150a33;color:var(--ink)}
 .pick{border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.04)}
 .plus{color:var(--cy)}.plus:hover{border-color:var(--cy);box-shadow:0 0 18px -4px rgba(34,211,238,.55)}
 .eye:hover,.eye[aria-pressed="true"]{color:var(--cy)}
-.gear{background:var(--field);border:1px solid var(--line);box-shadow:none}.gear:hover{box-shadow:0 0 22px -4px rgba(139,92,246,.8)}
 #toast{background:rgba(24,12,56,.94);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
 @keyframes aurora{to{transform:translate3d(4%,3%,0) rotate(6deg) scale(1.08)}}
@@ -177,43 +176,19 @@ select option{background:#150a33;color:var(--ink)}
   <div class="t"><div class="brand">Input servis</div><small id="brand">Ghuftha Computer</small></div>
   <div class="prog" id="ring" role="img" aria-label="Kolom wajib terisi 0 dari 6"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e040fb"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle class="tr" cx="18" cy="18" r="15"/><circle class="pr" id="ringC" cx="18" cy="18" r="15"/></svg><span id="pc" aria-hidden="true">0/4</span></div>
   <span class="pill" id="pill">...</span>
-  <button class="gear" id="gear" type="button" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
 </header>
 <main>
   <div class="hero"><h1><span style="--w:0">Servis</span> <span style="--w:1" id="judul">baru</span></h1><p id="sub">Tersimpan otomatis di HP. Terkirim begitu ada sinyal.</p></div>
 
-  <section class="sheet" id="unlock" hidden>
-    <h2>Pasang pengaturan dari link</h2>
-    <label for="upw">Kata sandi link</label>
-    <div class="pw"><input id="upw" type="password" autocomplete="off" placeholder="dari orang yang mengirim link"><button class="eye" type="button" data-eye="upw" aria-pressed="false" aria-label="Tampilkan kata sandi"><svg class="on" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M17.9 17.9A10.6 10.6 0 0 1 12 19C5.5 19 1.5 12 1.5 12a18.5 18.5 0 0 1 4.6-5.4M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10.5 7 10.5 7a18.6 18.6 0 0 1-2.2 3.1M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></div>
-    <button class="btn" id="doUnlock" type="button" style="margin-top:14px">Buka &amp; pasang</button>
-    <div class="msg" id="unMsg" role="alert"></div>
-  </section>
-
-  <section class="sheet" id="setup" hidden>
-    <h2>Pengaturan<span class="sub">sekali saja per HP</span></h2>
-    <label for="url">Cloud URL</label>
-    <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec">
-    <label for="tok">Token</label>
-    <div class="pw"><input id="tok" type="password" autocomplete="off" placeholder="sama dengan CloudToken di CekServis"><button class="eye" type="button" data-eye="tok" aria-pressed="false" aria-label="Tampilkan token"><svg class="on" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M17.9 17.9A10.6 10.6 0 0 1 12 19C5.5 19 1.5 12 1.5 12a18.5 18.5 0 0 1 4.6-5.4M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10.5 7 10.5 7a18.6 18.6 0 0 1-2.2 3.1M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></div>
-    <p class="hint">Isi persis sama dengan <b>CloudUrl</b> dan <b>CloudToken</b> di CekServis.cs (bukan token baca).</p>
-    <div class="btns">
-      <button class="btn" id="saveCfg" type="button">Simpan</button>
-      <button class="btn alt" id="testCfg" type="button">Tes koneksi</button>
-    </div>
-    <div class="msg" id="cfgMsg" role="status"></div>
-
-    <h2 class="sp">Bagikan ke HP lain</h2>
-    <label for="pw">Kata sandi link (min. 8 karakter)</label>
-    <div class="pw"><input id="pw" type="password" autocomplete="new-password" placeholder="dikirim terpisah dari link"><button class="eye" type="button" data-eye="pw" aria-pressed="false" aria-label="Tampilkan kata sandi"><svg class="on" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M17.9 17.9A10.6 10.6 0 0 1 12 19C5.5 19 1.5 12 1.5 12a18.5 18.5 0 0 1 4.6-5.4M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10.5 7 10.5 7a18.6 18.6 0 0 1-2.2 3.1M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></div>
-    <div class="btns">
-      <button class="btn alt" id="mkLink" type="button">Buat &amp; salin link</button>
-      <button class="btn alt" id="shLink" type="button">Bagikan</button>
-    </div>
-    <input id="linkOut" type="text" readonly hidden style="margin-top:10px">
-    <p class="hint">Link berisi Cloud URL dan token yang sudah dienkripsi (AES-256), jadi tidak bisa dibaca tanpa kata sandi. Kirim kata sandinya lewat jalur lain (telepon atau chat terpisah), jangan satu pesan dengan link. Pakai kata sandi yang panjang, bukan 4 angka.</p>
-    <div class="msg" id="lnkMsg" role="status"></div>
-  </section>
+  <form class="sheet" id="masuk" novalidate autocomplete="off" hidden>
+    <h2>Masuk</h2>
+    <label for="pin">PIN toko (6 angka)</label>
+    <div class="pw"><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••"><button class="eye" type="button" data-eye="pin" aria-pressed="false" aria-label="Tampilkan PIN"><svg class="on" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M17.9 17.9A10.6 10.6 0 0 1 12 19C5.5 19 1.5 12 1.5 12a18.5 18.5 0 0 1 4.6-5.4M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10.5 7 10.5 7a18.6 18.6 0 0 1-2.2 3.1M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg></button></div>
+    <p class="hint">Cukup sekali di perangkat ini. PIN-nya bisa ditanyakan ke admin.</p>
+    <button class="btn" id="doMasuk" type="submit" style="margin-top:14px"><span class="l">Masuk</span></button>
+    <div class="msg" id="masukMsg" role="alert"></div>
+    <p class="hint" id="masukAntre" hidden></p>
+  </form>
 
   <div class="mode" role="group" aria-label="Jenis input">
     <button type="button" data-mode="baru" aria-pressed="true">Servis baru</button>
@@ -413,41 +388,15 @@ select option{background:#150a33;color:var(--ink)}
     });
   });
 
-  // ---- link setup terenkripsi: #e=<base64url(versi|salt|iv|ciphertext)>, AES-256-GCM + PBKDF2-SHA256 ----
-  var ITER = 310000, pendingEnc = '';
-  (function () {
-    var m = /^#e=([A-Za-z0-9_-]+)$/.exec(location.hash);
-    if (!m) return;
-    pendingEnc = m[1];   // hanya di memori; langsung dihapus dari address bar
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
-  })();
-  function b64e(buf) { var a = new Uint8Array(buf), s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
-  function b64d(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
-  function cryptoOk() { return !!(window.crypto && crypto.subtle && window.TextEncoder); }
-  function deriveKey(pass, salt, usage) {
-    return crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']).then(function (k) {
-      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: ITER, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, [usage]);
-    });
+  // ---- masuk: PIN diperiksa di server, lalu perangkat ini mendapat kunci sendiri (cs_kunci) ----
+  var CLOUD = 'https://script.google.com/macros/s/AKfycbyhxOZ6Jr-CmfBnGUhckO613xllx6UXOzw5rfr2_TK6s11xDbAxJkJIqqRGgGSolHT5/exec';
+  // link setup versi lama (#e=...) tidak dipakai lagi: buang dari address bar
+  if (/^#e=/.test(location.hash)) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+  // cs_url + cs_token = perangkat dari versi lama; tetap dipakai sampai server meminta PIN
+  function akses() {
+    var k = sget('cs_kunci', ''), u = sget('cs_url', ''), t = sget('cs_token', '');
+    return k ? { url: CLOUD, token: k } : u && t ? { url: u, token: t } : null;
   }
-  function encryptCfg(obj, pass) {
-    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-    return deriveKey(pass, salt, 'encrypt').then(function (key) {
-      return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
-    }).then(function (ct) {
-      var c = new Uint8Array(ct), out = new Uint8Array(1 + 16 + 12 + c.length);
-      out[0] = 1; out.set(salt, 1); out.set(iv, 17); out.set(c, 29);
-      return b64e(out);
-    });
-  }
-  function decryptCfg(enc, pass) {
-    var raw; try { raw = b64d(enc); } catch (e) { return Promise.reject(new Error('rusak')); }
-    if (raw.length < 46 || raw[0] !== 1) return Promise.reject(new Error('rusak'));
-    return deriveKey(pass, raw.slice(1, 17), 'decrypt').then(function (key) {
-      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(17, 29) }, key, raw.slice(29));
-    }).then(function (pt) { return JSON.parse(new TextDecoder().decode(pt)); });
-  }
-
-  var cfg = { url: sget('cs_url', ''), token: sget('cs_token', '') };
 
   // ---- chips ----
   // ---- nomor HP diberi strip saat diketik: 081234567890 -> 0812-3456-7890. Yang bukan satu nomor Indonesia dibiarkan ----
@@ -680,7 +629,7 @@ select option{background:#150a33;color:var(--ink)}
     prog();
   }
   function muatTek() {
-    if (!cfg.url || !cfg.token) { $('tekMsg').textContent = 'Isi pengaturan dulu lewat ikon di kanan atas.'; return; }
+    if (!akses()) return;
     $('tekMuat').disabled = true;
     send({ action: 'teknisi' }).then(function (r) {
       $('tekMuat').disabled = false;
@@ -865,21 +814,26 @@ select option{background:#150a33;color:var(--ink)}
 
   // ---- kirim ----
   function send(item) {
-    if (!cfg.url || !cfg.token) return Promise.resolve({ ok: false, fatal: true, msg: 'Belum diatur. Buka pengaturan (ikon gerigi) dan isi Cloud URL + token.' });
+    var ak = item.action === 'masukInput' ? { url: CLOUD } : akses();
+    if (!ak) return Promise.resolve({ ok: false, fatal: true, pin: true, msg: 'Perangkat ini belum masuk. Isi PIN dulu.' });
     var ctl = ('AbortController' in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, /^(selesai|ambil|ambilDaftar)$/.test(item.action) ? 120000 : 30000);   // menulis sheet atau membaca daftar laporan, jadi lebih lama
-    return fetch(cfg.url, {
+    return fetch(ak.url, {
       method: 'POST', redirect: 'follow', signal: ctl ? ctl.signal : undefined,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // "simple request": tanpa preflight, Apps Script tidak mendukung OPTIONS
-      body: JSON.stringify({ action: item.action, token: cfg.token, name: item.name, json: item.json, html: item.html })
+      body: JSON.stringify({ action: item.action, token: ak.token, name: item.name, json: item.json, html: item.html, pin: item.pin, alat: item.alat, siapa: besar($('oleh').value) })
     }).then(function (res) { return res.text(); }).then(function (txt) {
       clearTimeout(timer);
       var j = null; try { j = JSON.parse(txt); } catch (e) { }
       if (j && j.ok) return { ok: true, j: j };
+      if (j && j.kode === 'PIN') {   // belum masuk, atau perangkat ini dikeluarkan admin. Isian dan antrean tetap di HP
+        var kini = akses(); if (!kini || kini.token === ak.token) kunci('Masukkan PIN untuk melanjutkan.');
+        return { ok: false, fatal: true, pin: true, msg: 'Perangkat ini perlu masuk dengan PIN lagi.' };
+      }
       if (j && j.ulang) return { ok: false, fatal: true, msg: j.error };
-      if (j && j.error && /aksi tidak dikenal/i.test(j.error) && item.action !== 'ping') return { ok: false, fatal: true, msg: 'Web di Google belum diperbarui (WebApp.gs versi ' + (/^ambil/.test(item.action) ? '2026.12.26.3' : '2026.12.26.2') + ' atau lebih baru).' };
-      if (j && j.error) return { ok: false, fatal: true, tolak: true, msg: (/^ambil/.test(item.action) ? '' : 'Cloud menolak: ') + j.error };
-      return { ok: false, fatal: true, msg: 'Balasan Cloud tidak dikenali. Cek Cloud URL dan setelan deploy ("Siapa saja").' };
+      if (j && j.error && /aksi tidak dikenal/i.test(j.error)) return { ok: false, fatal: true, msg: 'Web di Google belum diperbarui (WebApp.gs versi ' + (item.action === 'masukInput' ? '2026.12.26.4' : /^ambil/.test(item.action) ? '2026.12.26.3' : '2026.12.26.2') + ' atau lebih baru).' };
+      if (j && j.error) return { ok: false, fatal: true, tolak: true, msg: (/^(ambil|masukInput)/.test(item.action) ? '' : 'Cloud menolak: ') + j.error };
+      return { ok: false, fatal: true, msg: 'Balasan Cloud tidak dikenali. Coba lagi sebentar lagi.' };
     }, function () {
       clearTimeout(timer);
       return { ok: false, fatal: false, msg: 'Tidak ada koneksi ke Cloud.' };
@@ -888,7 +842,7 @@ select option{background:#150a33;color:var(--ink)}
 
   var busy = false;
   function flush() {
-    if (busy) return Promise.resolve({ sent: 0, err: '', fatal: false, skipped: true });
+    if (busy || !akses()) return Promise.resolve({ sent: 0, err: akses() ? '' : 'Isi PIN dulu.', fatal: false, skipped: true, hasil: {} });
     busy = true; render();
     var out = { sent: 0, err: '', fatal: false, hasil: {} }, lewat = {};
     function next() {
@@ -898,7 +852,7 @@ select option{background:#150a33;color:var(--ink)}
         out.hasil[it.name] = r;
         if (!r.ok) {
           out.err = r.msg; out.fatal = !!r.fatal;
-          if (!r.fatal) return;   // tidak ada koneksi: berhenti
+          if (!r.fatal || r.pin) return;   // tidak ada koneksi, atau perlu PIN: berhenti, antrean utuh
           lewat[it.name] = 1;     // ditolak server: laporan lain di antrean tetap dikirim
           jset('cs_queue', jget('cs_queue', []).map(function (x) { if (x.name === it.name) { x.err = r.msg; x.tolak = !!r.tolak; } return x; }));
           return next();
@@ -925,7 +879,7 @@ select option{background:#150a33;color:var(--ink)}
   function fmt(ts) { var d = new Date(ts); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
   function render() {
     var q = jget('cs_queue', []), h = jget('cs_hist', []), pill = $('pill');
-    if (!cfg.url || !cfg.token) { pill.textContent = 'Belum diatur'; pill.className = 'pill bad'; }
+    if (!akses()) { pill.textContent = 'Belum masuk'; pill.className = 'pill bad'; }
     else if (q.length) { pill.textContent = 'Antre ' + q.length; pill.className = 'pill wait'; }
     else { pill.textContent = 'Siap'; pill.className = 'pill ok'; }
     ['send', 'gSend'].forEach(function (i) { $(i).disabled = busy; $(i).classList.toggle('busy', busy); $(i).setAttribute('aria-busy', busy ? 'true' : 'false'); });
@@ -1077,80 +1031,48 @@ select option{background:#150a33;color:var(--ink)}
   });
   prog();
 
-  // ---- pengaturan ----
-  function showSetup(on) { $('setup').hidden = !on; if (on) { $('url').value = cfg.url; $('tok').value = cfg.token; } }
-  function cfgMsg(t, ok) { $('cfgMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('cfgMsg').textContent = t; }
-  function readCfg() { cfg.url = $('url').value.trim(); cfg.token = $('tok').value.trim(); }
-  $('gear').addEventListener('click', function () { showSetup($('setup').hidden); });
-  $('saveCfg').addEventListener('click', function () {
-    readCfg();
-    if (!/^https:\/\//i.test(cfg.url) || !cfg.token) { cfgMsg('Cloud URL harus diawali https:// dan token wajib diisi.', false); return; }
-    sset('cs_url', cfg.url); sset('cs_token', cfg.token); cfgMsg('Tersimpan.', true); render(); muatTek();
-  });
-  $('testCfg').addEventListener('click', function () {
-    readCfg(); cfgMsg('Menguji koneksi...', true);
-    send({ action: 'ping' }).then(function (r) {   // "ping" hanya memeriksa token, tidak menulis file apa pun ke Drive
-      if (r.ok) cfgMsg('Terhubung. Token benar.', true);
-      else if (/aksi tidak dikenal/i.test(r.msg || '')) cfgMsg('Cloud URL benar, tapi script di Google belum diperbarui (belum ada aksi ping). Tempel Code.gs terbaru lalu Deploy versi baru.', false);
-      else cfgMsg(r.msg, false);
-    });
-  });
-  var lastLink = '';
-  function lnkMsg(t, ok) { $('lnkMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('lnkMsg').textContent = t; }
-  function makeLink() {
-    readCfg();
-    if (!/^https:\/\//i.test(cfg.url) || !cfg.token) { lnkMsg('Isi Cloud URL dan token dulu, lalu coba lagi.', false); return Promise.reject(); }
-    var pw = $('pw').value;
-    if (pw.length < 8) { lnkMsg('Kata sandi link minimal 8 karakter.', false); return Promise.reject(); }
-    if (!cryptoOk()) { lnkMsg('Browser ini tidak mendukung enkripsi. Buka halaman lewat alamat https:// dengan Chrome atau Safari terbaru.', false); return Promise.reject(); }
-    lnkMsg('Membuat link terenkripsi...', true);
-    return encryptCfg({ u: cfg.url, t: cfg.token, c: $('cabang').value }, pw).then(function (e) {
-      lastLink = location.href.split('#')[0] + '#e=' + e;
-      var o = $('linkOut'); o.hidden = false; o.value = lastLink;
-      return lastLink;
+  // ---- layar PIN ----
+  function kunci(pesan) {
+    ['cs_kunci', 'cs_url', 'cs_token'].forEach(function (k) { sset(k, ''); });
+    var n = jget('cs_queue', []).length;
+    aUnit = []; $('aList').innerHTML = ''; $('aHasil').hidden = true;
+    document.documentElement.classList.add('kunci'); $('masuk').hidden = false; $('pin').value = '';
+    $('masukMsg').className = 'msg'; $('masukMsg').textContent = pesan || '';
+    $('masukAntre').hidden = !n; $('masukAntre').textContent = n ? n + ' laporan yang belum terkirim masih aman di perangkat ini dan dikirim setelah masuk.' : '';
+    render();
+  }
+  function alat() {
+    var u = navigator.userAgent, o = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(u) ? 'HP Android' : /Windows/.test(u) ? 'PC Windows' : /Macintosh/.test(u) ? 'Mac' : 'Perangkat';
+    var b = /SamsungBrowser/.test(u) ? 'Samsung Internet' : /OPR\//.test(u) ? 'Opera' : /Edg/.test(u) ? 'Edge' : /Firefox|FxiOS/.test(u) ? 'Firefox' : navigator.brave ? 'Brave' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : '';
+    return o + (b ? ', ' + b : '');
+  }
+  var masukJalan = false;
+  function masuk() {
+    if (masukJalan) return;
+    var p = $('pin').value, m = $('masukMsg'), b = $('doMasuk');
+    if (!/^\d{6}$/.test(p)) { m.className = 'msg bad'; m.textContent = 'PIN terdiri dari 6 angka.'; $('pin').focus(); return; }
+    masukJalan = true; b.disabled = true; b.classList.add('busy'); m.className = 'msg'; m.textContent = 'Memeriksa PIN...';
+    send({ action: 'masukInput', pin: p, alat: alat() }).then(function (r) {
+      masukJalan = false; b.disabled = false; b.classList.remove('busy');
+      if (!r.ok || !r.j.kunci) { m.className = 'msg bad'; m.textContent = r.ok ? 'Balasan server tidak dikenali. Coba lagi.' : r.fatal ? r.msg : 'Tidak ada koneksi internet. Coba lagi setelah ada sinyal.'; $('pin').value = ''; $('pin').focus(); return; }
+      sset('cs_kunci', r.j.kunci); sset('cs_url', ''); sset('cs_token', '');
+      $('pin').value = ''; $('masuk').hidden = true; document.documentElement.classList.remove('kunci');
+      render(); muatTek(); toast('Berhasil masuk. Perangkat ini diingat.');
+      if (jget('cs_queue', []).length) flush().then(function (x) { if (x.sent) toast(x.sent + ' laporan di antrean terkirim.'); });
     });
   }
-  $('linkOut').addEventListener('focus', function () { this.select(); });
-  $('mkLink').addEventListener('click', function () {
-    makeLink().then(function (link) {
-      var done = function () { lnkMsg('Link tersalin. Kirim kata sandinya lewat jalur terpisah.', true); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, function () { lnkMsg('Link dibuat. Tekan kotak di bawah lalu salin manual.', true); });
-      else lnkMsg('Link dibuat. Tekan kotak di bawah lalu salin manual.', true);
-    }, function () { });
-  });
-  $('shLink').addEventListener('click', function () {
-    makeLink().then(function (link) {
-      if (navigator.share) navigator.share({ title: 'Setup Input Servis', text: 'Link setup Input Servis (kata sandi dikirim terpisah):', url: link }).catch(function () { });
-      else lnkMsg('Tombol bagikan tidak tersedia di browser ini. Salin link dari kotak di bawah.', true);
-    }, function () { });
-  });
-
-  // ---- membuka link setup terenkripsi ----
-  function doUnlock() {
-    var pw = $('upw').value;
-    if (!pw) { $('unMsg').className = 'msg bad'; $('unMsg').textContent = 'Isi kata sandi dulu.'; return; }
-    if (!cryptoOk()) { $('unMsg').className = 'msg bad'; $('unMsg').textContent = 'Browser ini tidak mendukung enkripsi. Buka lewat alamat https:// dengan Chrome atau Safari terbaru.'; return; }
-    $('unMsg').className = 'msg ok'; $('unMsg').textContent = 'Membuka...';
-    decryptCfg(pendingEnc, pw).then(function (o) {
-      if (!o || !/^https:\/\//i.test(o.u || '') || !o.t) throw new Error('rusak');
-      sset('cs_url', o.u); sset('cs_token', o.t);
-      cfg.url = o.u; cfg.token = o.t; if (o.c) pasangCab(o.c);
-      pendingEnc = ''; $('upw').value = ''; $('unlock').hidden = true; render(); muatTek();
-      toast('Pengaturan terpasang. Siap dipakai.');
-    }, function () { $('unMsg').className = 'msg bad'; $('unMsg').textContent = 'Kata sandi salah, atau link rusak / terpotong.'; });
-  }
-  $('doUnlock').addEventListener('click', doUnlock);
-  $('upw').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); doUnlock(); } });
+  $('masuk').addEventListener('submit', function (ev) { ev.preventDefault(); masuk(); });
+  $('pin').addEventListener('input', function () { var v = this.value.replace(/\D/g, ''); if (v !== this.value) this.value = v; if (v.length === 6) masuk(); });
+  // masuk atau dikeluarkan lewat tab lain di perangkat yang sama
+  window.addEventListener('storage', function (ev) { if (ev.key === 'cs_kunci' && ev.newValue && !$('masuk').hidden) location.reload(); });
 
   // ---- kirim ulang otomatis ----
   window.addEventListener('online', function () { if (jget('cs_queue', []).length) flush(); });
   setInterval(function () { if (!busy && jget('cs_queue', []).length && navigator.onLine !== false) flush(); }, 60000);
 
   render();
-  if (cfg.url && cfg.token) muatTek();
-  if (pendingEnc) $('unlock').hidden = false;
-  else if (!cfg.url || !cfg.token) showSetup(true);
-  if (cfg.url && cfg.token && jget('cs_queue', []).length) setTimeout(flush, 800);
+  if (akses()) { muatTek(); if (jget('cs_queue', []).length) setTimeout(flush, 800); }
+  else kunci();
 })();
 ;(function () {
   document.addEventListener('pointerdown', function (ev) {

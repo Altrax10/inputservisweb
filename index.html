@@ -115,6 +115,18 @@ input.bad,select.bad,textarea.bad{border-color:var(--bad)!important;animation:sh
 .li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
 .li:first-child{border-top:0}.li span{min-width:0;overflow-wrap:anywhere}.li small{color:var(--mut);display:block;font-size:12px}
 .mini{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--field);font-size:13px;font-weight:600;transition:background-color .2s}.mini:hover{background:var(--line)}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;margin-bottom:14px;border-radius:18px;background:var(--field);border:1px solid var(--line)}
+.mode button{min-height:48px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:14px;transition:background-color .2s,color .2s}
+.mode button[aria-pressed="true"]{background:var(--gradf);color:var(--onpri)}
+.rc{background:var(--field);border-radius:18px;padding:14px}
+.rc .nm{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.rc .rm{margin:0 -6px 0 0}
+.rc input{background-color:var(--sheet)}
+.rc .row{margin-top:10px}.rc label{margin:0 0 5px;font-size:12px}
+.rc .rp0{text-align:right;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font-weight:600}
+.tot b{font-family:Poppins,system-ui,sans-serif;font-size:22px;font-variant-numeric:tabular-nums}
+.tot+small{display:block;text-align:right;color:var(--mut);font-size:13px}
+.li .er{color:var(--bad)}.li .ac{display:flex;gap:8px;flex:none}
 #toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px) scale(.96);background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:16px;max-width:92%;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s,transform .5s var(--spring);z-index:20}
 #toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
@@ -157,12 +169,12 @@ select option{background:#150a33;color:var(--ink)}
 <body>
 <header>
   <div class="t"><div class="brand">Input servis</div><small id="brand">Ghuftha Computer</small></div>
-  <div class="prog" id="ring" role="img" aria-label="Kolom wajib terisi 0 dari 4"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e040fb"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle class="tr" cx="18" cy="18" r="15"/><circle class="pr" id="ringC" cx="18" cy="18" r="15"/></svg><span id="pc" aria-hidden="true">0/4</span></div>
+  <div class="prog" id="ring" role="img" aria-label="Kolom wajib terisi 0 dari 6"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e040fb"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle class="tr" cx="18" cy="18" r="15"/><circle class="pr" id="ringC" cx="18" cy="18" r="15"/></svg><span id="pc" aria-hidden="true">0/4</span></div>
   <span class="pill" id="pill">...</span>
   <button class="gear" id="gear" type="button" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
 </header>
 <main>
-  <div class="hero"><h1><span style="--w:0">Servis</span> <span style="--w:1">baru</span></h1><p>Tersimpan otomatis di HP. Terkirim begitu ada sinyal.</p></div>
+  <div class="hero"><h1><span style="--w:0">Servis</span> <span style="--w:1" id="judul">baru</span></h1><p>Tersimpan otomatis di HP. Terkirim begitu ada sinyal.</p></div>
 
   <section class="sheet" id="unlock" hidden>
     <h2>Pasang pengaturan dari link</h2>
@@ -197,12 +209,20 @@ select option{background:#150a33;color:var(--ink)}
     <div class="msg" id="lnkMsg" role="status"></div>
   </section>
 
+  <div class="mode" role="group" aria-label="Jenis input">
+    <button type="button" data-mode="baru" aria-pressed="true">Servis baru</button>
+    <button type="button" data-mode="selesai" aria-pressed="false">Sudah selesai</button>
+  </div>
+
   <form class="sheet" id="f" novalidate autocomplete="off">
     <div class="sec rv" style="--n:1">
       <h2>Penerimaan</h2>
       <div class="row">
-        <div><label for="cabang">Cabang</label><select id="cabang"><option value=""></option><option>Pelita</option><option>Perjuangan</option></select></div>
-        <div><label for="tek">Teknisi</label><input id="tek" type="text" autocapitalize="words" placeholder="nama" maxlength="60"></div>
+        <div><label for="cabang">Cabang <i>*</i></label><select id="cabang"><option value=""></option><option>Pelita</option><option>Perjuangan</option></select><small class="fe" data-fe="cabang" role="alert"></small></div>
+        <div><label for="oleh">Dicek oleh <i>*</i></label><input id="oleh" type="text" autocapitalize="words" placeholder="nama" maxlength="40"><small class="fe" data-fe="oleh" role="alert"></small></div>
+      </div>
+      <div id="tekBox" hidden>
+        <label for="tek">Teknisi</label><select id="tek"></select>
       </div>
     </div>
 
@@ -259,6 +279,61 @@ select option{background:#150a33;color:var(--ink)}
     </div>
   </form>
 
+  <form class="sheet" id="g" novalidate autocomplete="off" hidden>
+    <div class="sec">
+      <h2>Pengerjaan</h2>
+      <div class="row">
+        <div><label for="sCab">Cabang <i>*</i></label><select id="sCab"><option value=""></option><option>Pelita</option><option>Perjuangan</option></select><small class="fe" data-fe="sCab" role="alert"></small></div>
+        <div><label for="sTek">Teknisi <i>*</i></label><select id="sTek"></select><small class="fe" data-fe="sTek" role="alert"></small></div>
+      </div>
+      <div class="msg bad" id="tekMsg" role="status"></div>
+      <button class="btn alt sm" id="tekMuat" type="button" style="margin-top:10px" hidden>Muat daftar teknisi</button>
+      <label for="sTgl">Tanggal servis <i>*</i></label>
+      <input id="sTgl" type="datetime-local"><small class="fe" data-fe="sTgl" role="alert"></small>
+    </div>
+
+    <div class="sec">
+      <h2>Customer dan unit</h2>
+      <div class="row">
+        <div><label for="sJenis">Jenis unit</label><select id="sJenis"><option value="">Laptop</option><option value="pc">PC</option></select></div>
+        <div><label for="sSn">Serial number</label><input id="sSn" type="text" autocapitalize="characters" maxlength="60" placeholder="opsional"></div>
+      </div>
+      <label for="sUnit">Merek / tipe <i>*</i></label>
+      <input id="sUnit" type="text" autocapitalize="characters" maxlength="80" placeholder="contoh: ASUS X441BA"><small class="fe" data-fe="sUnit" role="alert"></small>
+      <label for="sCust">Nama customer <i>*</i></label>
+      <input id="sCust" type="text" autocapitalize="words" maxlength="60"><small class="fe" data-fe="sCust" role="alert"></small>
+      <label for="sHp">No. HP / WhatsApp</label>
+      <input id="sHp" type="tel" inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"><small class="fe" data-fe="sHp" role="alert"></small>
+      <p class="hint">Tanpa nomor HP, servis ini tidak dihitung untuk event.</p>
+    </div>
+
+    <div class="sec">
+      <div class="lh"><h2 style="margin:0">Kerusakan / perbaikan dan biaya <i style="color:var(--bad);font-style:normal">*</i></h2><button class="plus" type="button" data-plus="perb" aria-label="Tambah pilihan perbaikan baru" title="Tambah pilihan baru">+</button></div>
+      <div class="addbox" id="addPerb" hidden>
+        <input id="aPerb" type="text" maxlength="60" placeholder="Pilihan perbaikan baru" aria-label="Pilihan perbaikan baru">
+        <button class="btn sm" type="button" data-addok="perb">Tambah</button>
+      </div>
+      <div class="chips" id="perbChips"></div>
+      <div class="grid" id="rcList"></div>
+      <button class="btn alt sm" id="rcAdd" type="button" style="margin-top:12px">Tulis sendiri</button>
+      <small class="fe" data-fe="rc" role="alert"></small>
+      <div class="tot"><span>Total biaya</span><b id="tot">Rp 0</b></div><small id="totR"></small>
+    </div>
+
+    <div class="sec">
+      <h2>Pengambilan</h2>
+      <label for="sPen">Nama penerima</label>
+      <input id="sPen" type="text" autocapitalize="words" maxlength="60" placeholder="opsional">
+      <label for="sCat">Catatan teknisi</label>
+      <textarea id="sCat" rows="2" maxlength="1500" placeholder="opsional"></textarea>
+    </div>
+
+    <div class="sec">
+      <div class="msg" id="gMsg" role="alert" style="margin:0 0 12px"></div>
+      <button class="btn" id="gSend" type="submit"><span class="l">Simpan sebagai Selesai</span><span class="s"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tersimpan</span></button>
+    </div>
+  </form>
+
   <section class="sheet" id="qCard" hidden>
     <h2>Menunggu terkirim <span id="qN"></span></h2>
     <div id="qList"></div>
@@ -278,6 +353,7 @@ select option{background:#150a33;color:var(--ink)}
   var BRAND = 'Ghuftha Computer';
   var KER_CHIPS = ['Mati total', 'Tidak bisa charge', 'Layar bergaris / blank', 'Lemot / hang', 'Bootloop / tidak masuk Windows', 'Panas / kipas bising', 'Keyboard / touchpad error', 'Baterai drop', 'Install ulang'];
   var KOND_CHIPS = ['Mulus', 'Ada baret / lecet', 'Layar retak', 'Engsel longgar / patah', 'Baut hilang', 'Bekas cairan', 'Dengan charger', 'Tanpa charger', 'Dengan tas', 'Baterai terpasang'];
+  var PERB_CHIPS = ['Install ulang Windows', 'Install Office', 'Cleaning', 'Repasta', 'Ganti baterai', 'Ganti SSD', 'Tambah RAM', 'Ganti LCD', 'Ganti keyboard', 'Ganti charger', 'Ganti kipas', 'Perbaikan engsel', 'Perbaikan mati total', 'Perbaikan charging'];
   var STD = [['bat', 'Baterai'], ['ssd', 'SSD / Storage'], ['kb', 'Keyboard'], ['cam', 'Kamera'], ['spk', 'Speaker'], ['mic', 'Mikrofon'], ['tp', 'Touchpad / Klik'], ['lcd', 'Layar (dead pixel)'], ['tch', 'Layar sentuh'], ['fis', 'Kondisi Fisik dan Kelengkapan']];
   var STD_OFF = { tch: 1 };   // sama seperti CekServis: Layar sentuh tidak dicentang secara bawaan
   function rank(c) { for (var i = 0; i < STD.length; i++) if (STD[i][0] === c.k) return i; return 100; }
@@ -380,7 +456,8 @@ select option{background:#150a33;color:var(--ink)}
     };
   }
   var kerC = Chips('kerChips', KER_CHIPS, 'cs_ker_x', saveDraft), kondC = Chips('kondChips', KOND_CHIPS, 'cs_kond_x', saveDraft);
-  [['ker', kerC, 'addKer', 'aKer'], ['kond', kondC, 'addKond', 'aKond']].forEach(function (g) {
+  var perbC = Chips('perbChips', PERB_CHIPS, 'cs_perb_x', chipBaris);
+  [['ker', kerC, 'addKer', 'aKer'], ['kond', kondC, 'addKond', 'aKond'], ['perb', perbC, 'addPerb', 'aPerb']].forEach(function (g) {
     var box = $(g[2]), inp = $(g[3]);
     function add() { if (kerOrKond(g[1], inp)) { inp.value = ''; inp.focus(); } else inp.focus(); }
     function kerOrKond(c, i) { return c.add(i.value); }
@@ -447,19 +524,118 @@ select option{background:#150a33;color:var(--ink)}
     var c = checks[parseInt(d, 10)]; if (c) { c.d = ev.target.value; saveDraft(); }
   });
 
-  var CIRC = 94.25;
+  var CIRC = 94.25, mode = 'baru';
   function prog() {
-    var n = 0;
+    var n = 0, dari = 6;
+    if (mode === 'selesai') {
+      dari = 5;
+      ['sCab', 'sTek', 'sUnit', 'sCust'].forEach(function (i) { if ($(i).value.trim()) n++; });
+      if (baris.some(function (b) { return b.n.trim(); })) n++;
+      return cincin(n, dari, 'gSend');
+    }
+    if ($('cabang').value) n++;
+    if ($('oleh').value.trim()) n++;
     if ($('cust').value.trim()) n++;
     if (digits($('hp').value) >= 8) n++;
     if ($('unit').value.trim()) n++;
     if (kerC.get().length || $('ker').value.trim()) n++;
-    $('ringC').style.strokeDashoffset = (CIRC * (1 - n / 4)).toFixed(2);
-    $('pc').textContent = n + '/4';
-    $('ring').setAttribute('aria-label', 'Kolom wajib terisi ' + n + ' dari 4');
-    $('ring').classList.toggle('full', n === 4);
-    $('send').classList.toggle('ready', n === 4);
+    cincin(n, dari, 'send');
   }
+  function cincin(n, dari, tombol) {
+    $('ringC').style.strokeDashoffset = (CIRC * (1 - n / dari)).toFixed(2);
+    $('pc').textContent = n + '/' + dari;
+    $('ring').setAttribute('aria-label', 'Kolom wajib terisi ' + n + ' dari ' + dari);
+    $('ring').classList.toggle('full', n === dari);
+    $(tombol).classList.toggle('ready', n === dari);
+  }
+
+  // ---- servis selesai: baris kerusakan / perbaikan dengan biaya jasa dan part ----
+  var baris = [];   // {n: nama, j: jasa, p: part, c: pilihan asalnya ('' = ditulis sendiri)}
+  function angka(v) { return parseInt(String(v == null ? '' : v).replace(/,\d{1,2}$/, '').replace(/\D/g, ''), 10) || 0; }
+  function ribu(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.'); }
+  function chipBaris() {
+    var pilih = perbC.get();
+    baris = baris.filter(function (b) { return !b.c || pilih.indexOf(b.c) >= 0; });
+    pilih.forEach(function (t) { if (!baris.some(function (b) { return b.c === t; })) baris.push({ n: t, j: 0, p: 0, c: t }); });
+    gambarBaris(); saveS();
+  }
+  function gambarBaris() {
+    $('rcList').innerHTML = baris.map(function (b, i) {
+      var h = function (k, t) { return '<div><label for="rc' + k + i + '">' + t + '</label><input class="rp0" id="rc' + k + i + '" type="text" inputmode="numeric" maxlength="13" placeholder="0" data-r="' + i + '" data-k="' + k + '" value="' + (b[k] ? ribu(b[k]) : '') + '"></div>'; };
+      return '<div class="rc"><div class="nm"><input type="text" maxlength="200" data-r="' + i + '" data-k="n" placeholder="Nama perbaikan / part" aria-label="Nama perbaikan atau part" value="' + esc(b.n) + '">'
+        + '<button class="rm" type="button" data-rcrm="' + i + '" aria-label="Hapus ' + esc(b.n || 'baris') + '">&times;</button></div><div class="row">' + h('j', 'Biaya jasa (Rp)') + h('p', 'Biaya part (Rp)') + '</div></div>';
+    }).join('');
+    hitung();
+  }
+  function jumlah() { return baris.reduce(function (a, b) { return [a[0] + b.j, a[1] + b.p]; }, [0, 0]); }
+  function hitung() {
+    var t = jumlah();
+    $('tot').textContent = 'Rp ' + ribu(t[0] + t[1]);
+    $('totR').textContent = t[0] && t[1] ? 'jasa ' + ribu(t[0]) + ', part ' + ribu(t[1]) : '';
+  }
+  $('rcList').addEventListener('input', function (ev) {
+    var el = ev.target, b = baris[parseInt(el.getAttribute('data-r'), 10)], k = el.getAttribute('data-k'); if (!b) return;
+    if (k === 'n') b.n = el.value; else { b[k] = angka(el.value); el.value = b[k] ? ribu(b[k]) : ''; }
+    el.classList.remove('bad'); fe('rc', ''); hitung(); saveS();
+  });
+  $('rcList').addEventListener('click', function (ev) {
+    var i = ev.target.getAttribute && ev.target.getAttribute('data-rcrm'); if (i === null || i === undefined) return;
+    var b = baris.splice(parseInt(i, 10), 1)[0];
+    if (b && b.c) perbC.set(perbC.get().filter(function (t) { return t !== b.c; }));
+    gambarBaris(); saveS();
+  });
+  $('rcAdd').addEventListener('click', function () { baris.push({ n: '', j: 0, p: 0, c: '' }); gambarBaris(); saveS(); var a = $('rcList').querySelectorAll('[data-k="n"]'); a[a.length - 1].focus(); });
+
+  function fe(i, t) { var f = document.querySelector('[data-fe="' + i + '"]'); if (f) f.textContent = t; }
+  function lokal(d) { return stamp(d).replace('_', 'T').replace(/(\d{2})(\d{2})$/, '$1:$2'); }
+  var SK = ['sJenis', 'sSn', 'sUnit', 'sCust', 'sHp', 'sPen', 'sCat', 'sTgl'], tglUbah = false;
+  function saveS() {
+    var d = { baris: baris }; SK.forEach(function (i) { d[i] = $(i).value; }); if (!tglUbah) d.sTgl = '';
+    jset('cs_sdraft', d); prog();
+  }
+  function isiS(d) {
+    d = d || {}; SK.forEach(function (i) { $(i).value = d[i] || ''; });
+    tglUbah = !!d.sTgl; if (!tglUbah) $('sTgl').value = lokal(new Date());
+    baris = (Array.isArray(d.baris) ? d.baris : []).map(function (b) { return { n: String(b.n || ''), j: angka(b.j), p: angka(b.p), c: String(b.c || '') }; });
+    perbC.set(baris.map(function (b) { return b.c; }).filter(Boolean));
+    var ada = perbC.get(); baris.forEach(function (b) { if (ada.indexOf(b.c) < 0) b.c = ''; });
+    gambarBaris(); prog();
+  }
+  function kosongS() { return !baris.length && SK.every(function (i) { return i === 'sTgl' || !$(i).value.trim(); }); }
+  SK.concat(['sCab', 'sTek']).forEach(function (i) {
+    ['input', 'change'].forEach(function (t) { $(i).addEventListener(t, function () { if (i === 'sTgl') tglUbah = true; $(i).classList.remove('bad'); fe(i, ''); saveS(); }); });
+  });
+
+  function pasangMode(m) {
+    mode = m; sset('cs_mode', m);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
+    $('f').hidden = m !== 'baru'; $('g').hidden = m !== 'selesai'; $('judul').textContent = m === 'baru' ? 'baru' : 'selesai';
+    if (m === 'selesai' && !tglUbah) $('sTgl').value = lokal(new Date());
+    prog();
+  }
+  document.querySelector('.mode').addEventListener('click', function (ev) { var m = ev.target.getAttribute('data-mode'); if (m) pasangMode(m); });
+
+  // ---- daftar teknisi: diambil dari server, supaya ejaannya sama dengan sheet ----
+  function isiTek() {
+    var l = jget('cs_teklist', []); if (!Array.isArray(l)) l = [];
+    [['tek', 'Dipilih nanti di ServerLaporan', $('tek').value], ['sTek', l.length ? 'Pilih teknisi' : 'Belum termuat', $('sTek').value || sget('cs_stek', '')]].forEach(function (x) {
+      $(x[0]).innerHTML = '<option value="">' + x[1] + '</option>' + l.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('');
+      $(x[0]).value = l.indexOf(x[2]) >= 0 ? x[2] : '';
+    });
+    $('tekBox').hidden = !l.length; $('tekMuat').hidden = !!l.length;
+    prog();
+  }
+  function muatTek() {
+    if (!cfg.url || !cfg.token) { $('tekMsg').textContent = 'Isi pengaturan dulu lewat ikon di kanan atas.'; return; }
+    $('tekMuat').disabled = true;
+    send({ action: 'teknisi' }).then(function (r) {
+      $('tekMuat').disabled = false;
+      var ada = jget('cs_teklist', []).length;
+      if (r.ok && Array.isArray(r.j.teknisi)) { jset('cs_teklist', r.j.teknisi); ada = r.j.teknisi.length; r.msg = 'Daftar teknisi di server masih kosong.'; }
+      isiTek(); $('tekMsg').textContent = ada ? '' : r.msg;
+    });
+  }
+  $('tekMuat').addEventListener('click', muatTek);
 
   // ---- draft & pengaturan yang diingat ----
   function saveDraft() {
@@ -473,13 +649,15 @@ select option{background:#150a33;color:var(--ink)}
   }
   function clearForm() {
     ['cust', 'hp', 'unit', 'ker', 'kond'].forEach(function (i) { $(i).value = ''; $(i).classList.remove('bad'); });
-    kerC.set([]); kondC.set([]); checks = []; seen = {}; renderChecks(); sset('cs_draft', ''); Array.prototype.forEach.call(document.querySelectorAll('[data-fe]'), function (f) { f.textContent = ''; }); prog();
+    $('tek').value = ''; kerC.set([]); kondC.set([]); checks = []; seen = {}; renderChecks(); sset('cs_draft', ''); Array.prototype.forEach.call(document.querySelectorAll('[data-fe]'), function (f) { f.textContent = ''; }); prog();
   }
   ['cust', 'hp', 'unit', 'ker', 'kond'].forEach(function (i) { $(i).addEventListener('input', function () { $(i).classList.remove('bad'); var f = document.querySelector('[data-fe="' + i + '"]'); if (f) f.textContent = ''; saveDraft(); }); });
-  $('cabang').value = sget('cs_cabang', ''); $('tek').value = sget('cs_teknisi', '');
-  $('cabang').addEventListener('change', function () { sset('cs_cabang', $('cabang').value); });
-  $('tek').addEventListener('input', function () { sset('cs_teknisi', $('tek').value.trim()); });
-  loadDraft(); renderChecks(); prog();
+  function pasangCab(v) { sset('cs_cabang', v); $('cabang').value = v; $('sCab').value = v; ['cabang', 'sCab'].forEach(function (i) { $(i).classList.remove('bad'); fe(i, ''); }); prog(); }
+  pasangCab(sget('cs_cabang', '')); $('oleh').value = sget('cs_oleh', sget('cs_teknisi', ''));   // cs_teknisi = kolom yang sama di versi lama
+  ['cabang', 'sCab'].forEach(function (i) { $(i).addEventListener('change', function () { pasangCab($(i).value); }); });
+  $('oleh').addEventListener('input', function () { sset('cs_oleh', $('oleh').value.trim()); $('oleh').classList.remove('bad'); fe('oleh', ''); prog(); });
+  $('sTek').addEventListener('change', function () { sset('cs_stek', $('sTek').value); });
+  loadDraft(); renderChecks(); isiS(jget('cs_sdraft', null)); isiTek(); pasangMode(sget('cs_mode', '') === 'selesai' ? 'selesai' : 'baru');
 
   // ---- membuat laporan ----
   function split(s) { return s.split(/[;\n]+/).map(function (x) { return x.trim(); }).filter(Boolean); }
@@ -561,7 +739,7 @@ select option{background:#150a33;color:var(--ink)}
       KER.forEach(function (x) { h += '<li>' + esc(x) + '</li>'; });
       h += '</ul></div>';
     }
-    var DT = [['Tanggal', e.tgl], ['Cabang', e.cabang], ['Teknisi', e.oleh], ['Customer', e.cust], ['No. HP', e.hp], ['Unit', e.unit]].filter(function (x) { return x[1]; });
+    var DT = [['Tanggal', e.tgl], ['Cabang', e.cabang], ['Dicek oleh', e.oleh], ['Teknisi', e.teknisi], ['Customer', e.cust], ['No. HP', e.hp], ['Unit', e.unit]].filter(function (x) { return x[1]; });
     h += '<div class="g"><div class="h">DATA PENERIMAAN</div><div class="spg">';
     DT.forEach(function (x) { h += '<div><small>' + esc(x[0]) + '</small><span>' + esc(x[1]) + '</span></div>'; });
     h += '</div></div>';
@@ -600,7 +778,7 @@ select option{background:#150a33;color:var(--ink)}
     var kerList = kerC.get().concat(split($('ker').value));
     var kondList = kondC.get(), free = $('kond').value.trim();
     var kond = kondList.join(', ') + (free ? (kondList.length ? '. ' : '') + free : '');
-    var tek = $('tek').value.trim();
+    var tek = $('tek').value;
     var hasil = [], fisC = null;
     sortChecks();
     checks.forEach(function (c) { if (c.k === 'fis') fisC = c; else hasil.push({ k: c.k, t: c.t, s: c.s, d: (c.d || '').trim() }); });
@@ -614,19 +792,28 @@ select option{background:#150a33;color:var(--ink)}
     var e = {
       tgl: stamp(now).replace('_', ' ').replace(/(\d{2})(\d{2})$/, '$1:$2'),
       cust: $('cust').value.trim(), hp: $('hp').value.trim(), cabang: $('cabang').value,
-      kerusakan: kerList.join('\n'), oleh: tek, teknisi: tek, unit: $('unit').value.trim(), sn: '',
+      kerusakan: kerList.join('\n'), oleh: $('oleh').value.trim(), teknisi: tek, unit: $('unit').value.trim(), sn: '',
       spek: [], hasil: hasil,
       catatan: '', no: 1, sumber: 'web'
     };
+    if (!tek) e.pilihteknisi = true;   // sama dengan CekServis: teknisinya dipilih belakangan di ServerLaporan
     var name = stamp(now) + '_nW_' + rand() + (safe(e.unit) ? '_' + safe(e.unit) : '');
     return { name: name, json: JSON.stringify(e).replace(/</g, '\\u003c'), html: receipt(e), ts: Date.now(), label: e.cust + ' - ' + e.unit };
+  }
+
+  function buildSelesai() {
+    var t = $('sTgl').value.slice(0, 16), isi = baris.filter(function (b) { return b.n.trim(); }), j = jumlah(), unit = $('sUnit').value.trim();
+    var e = { tgl: t.replace('T', ' '), cabang: $('sCab').value, teknisi: $('sTek').value, oleh: $('sTek').value, jenis: $('sJenis').value, unit: unit, sn: $('sSn').value.trim(), cust: $('sCust').value.trim(), hp: $('sHp').value.trim(),
+      rincian: isi.map(function (b) { return [b.n.trim(), String(b.j), String(b.p)]; }), penerima: $('sPen').value.trim(), catatan: $('sCat').value.trim() };
+    // nama tetap sama saat dikirim ulang; server memakainya untuk mengenali kiriman yang terulang
+    return { action: 'selesai', name: t.replace('T', '_').replace(':', '') + '_nS_' + rand() + rand() + (safe(unit) ? '_' + safe(unit) : ''), json: JSON.stringify(e), ts: Date.now(), label: e.cust + ' - ' + unit + ' (selesai, Rp ' + ribu(j[0] + j[1]) + ')' };
   }
 
   // ---- kirim ----
   function send(item) {
     if (!cfg.url || !cfg.token) return Promise.resolve({ ok: false, fatal: true, msg: 'Belum diatur. Buka pengaturan (ikon gerigi) dan isi Cloud URL + token.' });
     var ctl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, item.action === 'selesai' ? 120000 : 30000);   // laporan selesai sekaligus menulis sheet, jadi lebih lama
     return fetch(cfg.url, {
       method: 'POST', redirect: 'follow', signal: ctl ? ctl.signal : undefined,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // "simple request": tanpa preflight, Apps Script tidak mendukung OPTIONS
@@ -634,8 +821,10 @@ select option{background:#150a33;color:var(--ink)}
     }).then(function (res) { return res.text(); }).then(function (txt) {
       clearTimeout(timer);
       var j = null; try { j = JSON.parse(txt); } catch (e) { }
-      if (j && j.ok) return { ok: true };
-      if (j && j.error) return { ok: false, fatal: true, msg: 'Cloud menolak: ' + j.error };
+      if (j && j.ok) return { ok: true, j: j };
+      if (j && j.ulang) return { ok: false, fatal: true, msg: j.error };
+      if (j && j.error && /aksi tidak dikenal/i.test(j.error) && item.action !== 'ping') return { ok: false, fatal: true, msg: 'Web di Google belum diperbarui (WebApp.gs versi 2026.12.26.2 atau lebih baru).' };
+      if (j && j.error) return { ok: false, fatal: true, tolak: true, msg: 'Cloud menolak: ' + j.error };
       return { ok: false, fatal: true, msg: 'Balasan Cloud tidak dikenali. Cek Cloud URL dan setelan deploy ("Siapa saja").' };
     }, function () {
       clearTimeout(timer);
@@ -647,21 +836,35 @@ select option{background:#150a33;color:var(--ink)}
   function flush() {
     if (busy) return Promise.resolve({ sent: 0, err: '', fatal: false, skipped: true });
     busy = true; render();
-    var out = { sent: 0, err: '', fatal: false };
+    var out = { sent: 0, err: '', fatal: false, hasil: {} }, lewat = {};
     function next() {
-      var q = jget('cs_queue', []);
-      if (!q.length) return Promise.resolve();
-      var it = q[0];
+      var it = jget('cs_queue', []).filter(function (x) { return !lewat[x.name]; })[0];
+      if (!it) return Promise.resolve();
       return send(it).then(function (r) {
-        if (!r.ok) { out.err = r.msg; out.fatal = !!r.fatal; return; }
+        out.hasil[it.name] = r;
+        if (!r.ok) {
+          out.err = r.msg; out.fatal = !!r.fatal;
+          if (!r.fatal) return;   // tidak ada koneksi: berhenti
+          lewat[it.name] = 1;     // ditolak server: laporan lain di antrean tetap dikirim
+          jset('cs_queue', jget('cs_queue', []).map(function (x) { if (x.name === it.name) { x.err = r.msg; x.tolak = !!r.tolak; } return x; }));
+          return next();
+        }
         var cur = jget('cs_queue', []).filter(function (x) { return x.name !== it.name; });
         jset('cs_queue', cur);
-        var h = jget('cs_hist', []); h.unshift({ name: it.name, label: it.label, ts: it.ts }); jset('cs_hist', h.slice(0, 8));
+        var h = jget('cs_hist', []); h.unshift({ name: it.name, label: it.label, ts: it.ts, info: infoSheet(r.j) }); jset('cs_hist', h.slice(0, 8));
         out.sent++;
         return next();
       });
     }
     return next().then(function () { busy = false; render(); return out; }, function () { busy = false; render(); return out; });
+  }
+
+  /** Balasan server -> hal yang perlu diketahui: digabung ke laporan yang ada, atau barisnya belum masuk sheet. */
+  function infoSheet(j) {
+    var a = [];
+    if (j.gabung) a.push('Masuk ke laporan unit ini yang sudah ada.');
+    if (j.sheet === 'gagal' || /^(SHEET_|TEKNISI_TIDAK_DIKENAL: \S)/.test(j.pesan || '')) a.push('Belum masuk sheet teknisi: ' + j.pesan);
+    return a.join(' ');
   }
 
   // ---- tampilan ----
@@ -671,20 +874,29 @@ select option{background:#150a33;color:var(--ink)}
     if (!cfg.url || !cfg.token) { pill.textContent = 'Belum diatur'; pill.className = 'pill bad'; }
     else if (q.length) { pill.textContent = 'Antre ' + q.length; pill.className = 'pill wait'; }
     else { pill.textContent = 'Siap'; pill.className = 'pill ok'; }
-    $('send').disabled = busy; $('send').classList.toggle('busy', busy); $('send').setAttribute('aria-busy', busy ? 'true' : 'false');
+    ['send', 'gSend'].forEach(function (i) { $(i).disabled = busy; $(i).classList.toggle('busy', busy); $(i).setAttribute('aria-busy', busy ? 'true' : 'false'); });
     $('qCard').hidden = !q.length; $('qN').textContent = q.length ? '(' + q.length + ')' : '';
-    $('qList').innerHTML = q.map(function (x, i) { return '<div class="li"><span>' + esc(x.label) + '<small>' + fmt(x.ts) + '</small></span><button class="mini" type="button" data-del="' + i + '">Hapus</button></div>'; }).join('');
+    $('qList').innerHTML = q.map(function (x, i) { return '<div class="li"><span>' + esc(x.label) + '<small>' + fmt(x.ts) + '</small>' + (x.err ? '<small class="er">' + esc(x.err) + '</small>' : '') + '</span><div class="ac">' + (x.action === 'selesai' && x.tolak ? '<button class="mini" type="button" data-ubah="' + i + '">Ubah</button>' : '') + '<button class="mini" type="button" data-del="' + i + '">Hapus</button></div></div>'; }).join('');
     $('retry').disabled = busy;
     $('hCard').hidden = !h.length;
-    $('hList').innerHTML = h.map(function (x) { return '<div class="li"><span>' + esc(x.label) + '<small>' + fmt(x.ts) + '</small></span></div>'; }).join('');
+    $('hList').innerHTML = h.map(function (x) { return '<div class="li"><span>' + esc(x.label) + '<small>' + fmt(x.ts) + '</small>' + (x.info ? '<small>' + esc(x.info) + '</small>' : '') + '</span></div>'; }).join('');
   }
   var ft;
-  function flash() { var b = $('send'); b.classList.add('done'); clearTimeout(ft); ft = setTimeout(function () { b.classList.remove('done'); }, 2200); }
+  function flash(id) { var b = $(id); b.classList.add('done'); clearTimeout(ft); ft = setTimeout(function () { b.classList.remove('done'); }, 2200); }
   var tt;
   function toast(t) { var el = $('toast'); el.textContent = t; el.className = 'on'; clearTimeout(tt); tt = setTimeout(function () { el.className = ''; }, 4200); }
 
   $('qList').addEventListener('click', function (ev) {
+    var u = ev.target.getAttribute && ev.target.getAttribute('data-ubah');
+    if (u !== null && u !== undefined && !busy) {   // laporan selesai yang ditolak server: kembalikan ke formulir
+      if (!kosongS() && !confirm('Isian Sudah selesai yang sekarang akan diganti dengan laporan ini. Lanjut?')) return;
+      var l = jget('cs_queue', []), it = l.splice(parseInt(u, 10), 1)[0]; if (!it) return;
+      var e = JSON.parse(it.json); jset('cs_queue', l);
+      isiS({ sJenis: e.jenis, sSn: e.sn, sUnit: e.unit, sCust: e.cust, sHp: e.hp, sPen: e.penerima, sCat: e.catatan, sTgl: e.tgl.replace(' ', 'T'), baris: e.rincian.map(function (x) { return { n: x[0], j: x[1], p: x[2], c: x[0] }; }) });
+      pasangCab(e.cabang); $('sTek').value = e.teknisi; saveS(); pasangMode('selesai'); render(); $('g').scrollIntoView(); return;
+    }
     var i = ev.target.getAttribute && ev.target.getAttribute('data-del'); if (i === null || i === undefined) return;
+    if (busy) { toast('Tunggu sampai pengiriman selesai.'); return; }
     if (!confirm('Hapus data ini dari antrean? Data yang belum terkirim akan hilang.')) return;
     var q = jget('cs_queue', []); q.splice(parseInt(i, 10), 1); jset('cs_queue', q); render();
   });
@@ -694,7 +906,7 @@ select option{background:#150a33;color:var(--ink)}
 
   // ---- form ----
   function digits(s) { return (s.match(/\d/g) || []).length; }
-  var FE = { cust: 'Isi nama customer.', hp: 'No. HP minimal 8 angka.', unit: 'Isi merek / tipe laptop.', ker: '' };
+  var FE = { cabang: 'Pilih cabang.', oleh: 'Isi nama pengecek.', cust: 'Isi nama customer.', hp: 'No. HP minimal 8 angka.', unit: 'Isi merek / tipe laptop.', ker: '' };
   ['cust', 'hp', 'unit'].forEach(function (i) {
     $(i).addEventListener('blur', function () {
       var bad = i === 'hp' ? digits($(i).value) < 8 : !$(i).value.trim();
@@ -705,25 +917,53 @@ select option{background:#150a33;color:var(--ink)}
   $('f').addEventListener('submit', function (ev) {
     ev.preventDefault(); if (busy) return;
     var bad = [];
+    if (!$('cabang').value) bad.push('cabang');
+    if (!$('oleh').value.trim()) bad.push('oleh');
     if (!$('cust').value.trim()) bad.push('cust');
     if (digits($('hp').value) < 8) bad.push('hp');
     if (!$('unit').value.trim()) bad.push('unit');
     if (!kerC.get().length && !$('ker').value.trim()) bad.push('ker');
-    ['cust', 'hp', 'unit', 'ker'].forEach(function (i) { $(i).classList.toggle('bad', bad.indexOf(i) >= 0); var f = document.querySelector('[data-fe="' + i + '"]'); if (f) f.textContent = bad.indexOf(i) >= 0 ? FE[i] : ''; });
+    ['cabang', 'oleh', 'cust', 'hp', 'unit', 'ker'].forEach(function (i) { $(i).classList.toggle('bad', bad.indexOf(i) >= 0); var f = document.querySelector('[data-fe="' + i + '"]'); if (f) f.textContent = bad.indexOf(i) >= 0 ? FE[i] : ''; });
     if (bad.length) {
       $('formMsg').className = 'msg bad';
-      $('formMsg').textContent = 'Lengkapi dulu: ' + bad.map(function (i) { return { cust: 'nama customer', hp: 'no. HP (min. 8 angka)', unit: 'merek / tipe', ker: 'kerusakan' }[i]; }).join(', ') + '.';
+      $('formMsg').textContent = 'Lengkapi dulu: ' + bad.map(function (i) { return { cabang: 'cabang', oleh: 'dicek oleh', cust: 'nama customer', hp: 'no. HP (min. 8 angka)', unit: 'merek / tipe', ker: 'kerusakan' }[i]; }).join(', ') + '.';
       $(bad[0]).focus(); return;
     }
     $('formMsg').textContent = '';
-    var q = jget('cs_queue', []); q.push(buildItem()); jset('cs_queue', q);   // simpan di HP dulu, supaya aman kalau sinyal putus
-    clearForm(); render();
+    var it = buildItem(); clearForm();
+    antreKirim(it, 'send', 'Terkirim. Muncul di ServerLaporan setelah sinkron.', 'cust');
+  });
+  function antreKirim(it, tombol, pesan, fokus) {
+    var q = jget('cs_queue', []); q.push(it); jset('cs_queue', q);   // simpan di HP dulu, supaya aman kalau sinyal putus
+    render();
     flush().then(function (r) {
-      if (!jget('cs_queue', []).length) { toast('Terkirim. Muncul di ServerLaporan setelah sinkron.'); flash(); }
+      var h = r.hasil[it.name];
+      if (h && h.ok) { toast((pesan + ' ' + infoSheet(h.j)).trim()); flash(tombol); }
+      else if (h && h.fatal) toast(h.msg.replace(/[.\s]+$/, '') + '. Data aman di antrean.');
       else if (r.fatal) toast(r.err.replace(/[.\s]+$/, '') + '. Data aman di antrean.');
       else toast('Belum ada sinyal. Data tersimpan di HP dan dikirim otomatis nanti.');
-      $('cust').focus();
+      if (fokus) $(fokus).focus();
     });
+  }
+
+  // ---- form servis selesai ----
+  $('g').addEventListener('submit', function (ev) {
+    ev.preventDefault(); if (busy) return;
+    var e = {}, isi = baris.filter(function (b) { return b.n.trim(); });
+    if (!$('sCab').value) e.sCab = 'Pilih cabang.';
+    if (!$('sTek').value) e.sTek = 'Pilih teknisi.';
+    if (!$('sTgl').value) e.sTgl = 'Isi tanggal servis.'; else if ($('sTgl').value.slice(0, 10) > lokal(new Date()).slice(0, 10)) e.sTgl = 'Tanggalnya belum lewat.';
+    if (!$('sUnit').value.trim()) e.sUnit = 'Isi merek / tipe unit.';
+    if (!$('sCust').value.trim()) e.sCust = FE.cust;
+    if ($('sHp').value.trim() && digits($('sHp').value) < 8) e.sHp = FE.hp;
+    if (baris.some(function (b) { return !b.n.trim() && b.j + b.p > 0; })) e.rc = 'Ada biaya yang nama perbaikannya belum diisi.'; else if (!isi.length) e.rc = 'Pilih atau tulis minimal satu perbaikan.';
+    ['sCab', 'sTek', 'sTgl', 'sUnit', 'sCust', 'sHp', 'rc'].forEach(function (i) { fe(i, e[i] || ''); if ($(i)) $(i).classList.toggle('bad', !!e[i]); });
+    var k = Object.keys(e);
+    $('gMsg').className = 'msg bad'; $('gMsg').textContent = k.length ? 'Masih ada ' + k.length + ' isian yang perlu dilengkapi.' : '';
+    if (k.length) { ($(k[0]) || $('rcAdd')).focus(); return; }
+    var t = jumlah(); if (!(t[0] + t[1]) && !confirm('Total biayanya masih Rp 0. Tetap simpan?')) return;
+    var it = buildSelesai(); sset('cs_sdraft', ''); isiS(null);
+    antreKirim(it, 'gSend', 'Tersimpan dengan status Selesai.', '');
   });
 
   // ---- pengaturan ----
@@ -734,7 +974,7 @@ select option{background:#150a33;color:var(--ink)}
   $('saveCfg').addEventListener('click', function () {
     readCfg();
     if (!/^https:\/\//i.test(cfg.url) || !cfg.token) { cfgMsg('Cloud URL harus diawali https:// dan token wajib diisi.', false); return; }
-    sset('cs_url', cfg.url); sset('cs_token', cfg.token); cfgMsg('Tersimpan.', true); render();
+    sset('cs_url', cfg.url); sset('cs_token', cfg.token); cfgMsg('Tersimpan.', true); render(); muatTek();
   });
   $('testCfg').addEventListener('click', function () {
     readCfg(); cfgMsg('Menguji koneksi...', true);
@@ -782,9 +1022,9 @@ select option{background:#150a33;color:var(--ink)}
     $('unMsg').className = 'msg ok'; $('unMsg').textContent = 'Membuka...';
     decryptCfg(pendingEnc, pw).then(function (o) {
       if (!o || !/^https:\/\//i.test(o.u || '') || !o.t) throw new Error('rusak');
-      sset('cs_url', o.u); sset('cs_token', o.t); if (o.c) sset('cs_cabang', o.c);
-      cfg.url = o.u; cfg.token = o.t; if (o.c) $('cabang').value = o.c;
-      pendingEnc = ''; $('upw').value = ''; $('unlock').hidden = true; render();
+      sset('cs_url', o.u); sset('cs_token', o.t);
+      cfg.url = o.u; cfg.token = o.t; if (o.c) pasangCab(o.c);
+      pendingEnc = ''; $('upw').value = ''; $('unlock').hidden = true; render(); muatTek();
       toast('Pengaturan terpasang. Siap dipakai.');
     }, function () { $('unMsg').className = 'msg bad'; $('unMsg').textContent = 'Kata sandi salah, atau link rusak / terpotong.'; });
   }
@@ -796,6 +1036,7 @@ select option{background:#150a33;color:var(--ink)}
   setInterval(function () { if (!busy && jget('cs_queue', []).length && navigator.onLine !== false) flush(); }, 60000);
 
   render();
+  if (cfg.url && cfg.token) muatTek();
   if (pendingEnc) $('unlock').hidden = false;
   else if (!cfg.url || !cfg.token) showSetup(true);
   if (cfg.url && cfg.token && jget('cs_queue', []).length) setTimeout(flush, 800);

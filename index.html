@@ -55,7 +55,7 @@ h2+label,.row label{margin-top:0}
 label i{color:var(--bad);font-style:normal}
 input,select,textarea{width:100%;font-size:16px;background-color:var(--field);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;min-height:48px;transition:border-color .2s,background-color .2s,box-shadow .25s}
 input::placeholder,textarea::placeholder{color:var(--dim)}
-.kap,#kerChips .chip,#perbChips .chip{text-transform:uppercase}.kap::placeholder{text-transform:none}
+.kap,#kerChips .chip,#kondChips .chip,#perbChips .chip{text-transform:uppercase}.kap::placeholder{text-transform:none}
 textarea{resize:vertical;min-height:72px}
 select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
 select option{background:var(--sheet);color:var(--ink)}
@@ -220,7 +220,7 @@ select option{background:#150a33;color:var(--ink)}
       <h2>Penerimaan</h2>
       <div class="row">
         <div><label for="cabang">Cabang <i>*</i></label><select id="cabang"><option value=""></option><option>Pelita</option><option>Perjuangan</option></select><small class="fe" data-fe="cabang" role="alert"></small></div>
-        <div><label for="oleh">Dicek oleh <i>*</i></label><input id="oleh" type="text" autocapitalize="words" placeholder="nama" maxlength="40"><small class="fe" data-fe="oleh" role="alert"></small></div>
+        <div><label for="oleh">Dicek oleh <i>*</i></label><input id="oleh" class="kap" type="text" autocapitalize="characters" placeholder="nama" maxlength="40"><small class="fe" data-fe="oleh" role="alert"></small></div>
       </div>
       <div id="tekBox" hidden>
         <label for="tek">Teknisi</label><select id="tek"></select>
@@ -234,7 +234,7 @@ select option{background:#150a33;color:var(--ink)}
       <label for="hp">No. HP / WhatsApp <i>*</i></label>
       <input id="hp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0812-3456-7890"><small class="fe" data-fe="hp" role="alert"></small>
       <label for="unit">Merek / tipe laptop <i>*</i></label>
-      <input id="unit" type="text" autocapitalize="characters" maxlength="80" placeholder="contoh: ASUS X441BA"><small class="fe" data-fe="unit" role="alert"></small>
+      <input id="unit" class="kap" type="text" autocapitalize="characters" maxlength="80" placeholder="contoh: ASUS X441BA"><small class="fe" data-fe="unit" role="alert"></small>
     </div>
 
     <div class="sec rv" style="--n:3">
@@ -250,11 +250,11 @@ select option{background:#150a33;color:var(--ink)}
     <div class="sec rv" style="--n:4">
       <div class="lh"><h2 style="margin:0"><label for="kond" style="all:unset">Kondisi saat diterima</label></h2><button class="plus" type="button" data-plus="kond" aria-label="Tambah pilihan kondisi baru" title="Tambah pilihan baru">+</button></div>
       <div class="addbox" id="addKond" hidden>
-        <input id="aKond" type="text" maxlength="60" placeholder="Pilihan kondisi baru" aria-label="Pilihan kondisi baru">
+        <input id="aKond" class="kap" type="text" autocapitalize="characters" maxlength="60" placeholder="Pilihan kondisi baru" aria-label="Pilihan kondisi baru">
         <button class="btn sm" type="button" data-addok="kond">Tambah</button>
       </div>
       <div class="chips" id="kondChips"></div>
-      <textarea id="kond" rows="2" maxlength="300" placeholder="Catatan kondisi / kelengkapan lain (opsional)" style="margin-top:10px"></textarea>
+      <textarea id="kond" class="kap" autocapitalize="characters" rows="2" maxlength="300" placeholder="Catatan kondisi / kelengkapan lain (opsional)" style="margin-top:10px"></textarea>
     </div>
 
     <div class="sec rv" style="--n:5">
@@ -264,7 +264,7 @@ select option{background:#150a33;color:var(--ink)}
       <div class="pick" id="pick" hidden>
         <div class="chips" id="pickChips" style="margin-top:0"></div>
         <div class="cust">
-          <input id="cName" type="text" maxlength="40" placeholder="Atau tulis nama pengecekan lain" aria-label="Nama pengecekan lain">
+          <input id="cName" class="kap" type="text" autocapitalize="characters" maxlength="40" placeholder="Atau tulis nama pengecekan lain" aria-label="Nama pengecekan lain">
           <button class="btn sm" id="cCustom" type="button">Tambah</button>
         </div>
         <div class="btns">
@@ -297,10 +297,10 @@ select option{background:#150a33;color:var(--ink)}
       <h2>Customer dan unit</h2>
       <div class="row">
         <div><label for="sJenis">Jenis unit</label><select id="sJenis"><option value="">Laptop</option><option value="pc">PC</option></select></div>
-        <div><label for="sSn">Serial number</label><input id="sSn" type="text" autocapitalize="characters" maxlength="60" placeholder="opsional"></div>
+        <div><label for="sSn">Serial number</label><input id="sSn" class="kap" type="text" autocapitalize="characters" maxlength="60" placeholder="opsional"></div>
       </div>
       <label for="sUnit">Merek / tipe <i>*</i></label>
-      <input id="sUnit" type="text" autocapitalize="characters" maxlength="80" placeholder="contoh: ASUS X441BA"><small class="fe" data-fe="sUnit" role="alert"></small>
+      <input id="sUnit" class="kap" type="text" autocapitalize="characters" maxlength="80" placeholder="contoh: ASUS X441BA"><small class="fe" data-fe="sUnit" role="alert"></small>
       <label for="sCust">Nama customer <i>*</i></label>
       <input id="sCust" class="kap" type="text" autocapitalize="characters" maxlength="60"><small class="fe" data-fe="sCust" role="alert"></small>
       <label for="sHp">No. HP / WhatsApp</label>
@@ -324,9 +324,9 @@ select option{background:#150a33;color:var(--ink)}
     <div class="sec">
       <h2>Pengambilan</h2>
       <label for="sPen">Nama penerima</label>
-      <input id="sPen" type="text" autocapitalize="words" maxlength="60" placeholder="opsional">
+      <input id="sPen" class="kap" type="text" autocapitalize="characters" maxlength="60" placeholder="opsional">
       <label for="sCat">Catatan teknisi</label>
-      <textarea id="sCat" rows="2" maxlength="1500" placeholder="opsional"></textarea>
+      <textarea id="sCat" class="kap" autocapitalize="characters" rows="2" maxlength="1500" placeholder="opsional"></textarea>
     </div>
 
     <div class="sec">
@@ -439,7 +439,7 @@ select option{background:#150a33;color:var(--ink)}
   }
   // capture: dijalankan sebelum draft disimpan
   document.addEventListener('input', function (ev) { if (ev.target.id === 'hp' || ev.target.id === 'sHp') pasangHp(ev.target, ev.inputType === 'deleteContentForward'); }, true);
-  // Nama customer dan kerusakan: tampil HURUF BESAR lewat CSS (class kap), diubah betulan saat laporan disusun. Mengubah isian
+  // Semua isian teks: tampil HURUF BESAR lewat CSS (class kap), diubah betulan saat laporan disusun. Mengubah isian
   // selagi diketik membuat keyboard Android menggandakan huruf.
   function besar(v) { return String(v).trim().toUpperCase(); }
 
@@ -500,7 +500,7 @@ select option{background:#150a33;color:var(--ink)}
       return '<div class="res st-' + c.s + (isNew ? ' new' : '') + '" style="--n:' + (isNew ? nn++ : 0) + '"><div class="hd"><i class="dot"></i><div class="tt">' + esc(c.t) + '</div>' +
         '<button class="rm" type="button" data-rm="' + i + '" aria-label="Hapus ' + esc(c.t) + '">&times;</button></div>' +
         '<div class="seg" style="--i:' + SORDER.indexOf(c.s) + '">' + SORDER.map(function (s) { return '<button type="button" data-i="' + i + '" data-s="' + s + '" aria-pressed="' + (c.s === s ? 'true' : 'false') + '">' + SB[s] + '</button>'; }).join('') + '</div>' +
-        '<input class="d" type="text" maxlength="200" data-d="' + i + '" placeholder="Keterangan (opsional)" value="' + esc(c.d || '') + '"></div>';
+        '<input class="d kap" type="text" autocapitalize="characters" maxlength="200" data-d="' + i + '" placeholder="Keterangan (opsional)" value="' + esc(c.d || '') + '"></div>';
     }).join('') : '<div class="empty">Belum ada hasil pengecekan. Ketuk tombol di bawah untuk menambah.</div>';
     var left = STD.filter(function (x) { return !hasCheck(x[0]); });
     $('pickChips').innerHTML = left.length ? left.map(function (x) { return '<button type="button" class="chip" data-add="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') : '<span class="hint" style="margin:0">Semua pengecekan standar sudah ditambahkan.</span>';
@@ -515,7 +515,7 @@ select option{background:#150a33;color:var(--ink)}
   });
   $('cAll').addEventListener('click', function () { STD.forEach(function (x) { if (!STD_OFF[x[0]] && !hasCheck(x[0])) checks.push({ k: x[0], t: x[1], s: -1, d: '' }); }); sortChecks(); renderChecks(); saveDraft(); });
   function addCustom() {
-    var n = $('cName').value.trim(); if (!n) { $('cName').focus(); return; }
+    var n = besar($('cName').value); if (!n) { $('cName').focus(); return; }
     checks.push({ k: 'x' + rand(), t: n, s: -1, d: '' }); sortChecks(); $('cName').value = ''; renderChecks(); saveDraft();
   }
   $('cCustom').addEventListener('click', addCustom);
@@ -799,13 +799,13 @@ select option{background:#150a33;color:var(--ink)}
     var now = new Date();
     var kerList = kerC.get().concat(split($('ker').value));
     var kondList = kondC.get(), free = $('kond').value.trim();
-    var kond = kondList.join(', ') + (free ? (kondList.length ? '. ' : '') + free : '');
+    var kond = besar(kondList.join(', ') + (free ? (kondList.length ? '. ' : '') + free : ''));
     var tek = $('tek').value;
     var hasil = [], fisC = null;
     sortChecks();
-    checks.forEach(function (c) { if (c.k === 'fis') fisC = c; else hasil.push({ k: c.k, t: c.t, s: c.s, d: (c.d || '').trim() }); });
+    checks.forEach(function (c) { if (c.k === 'fis') fisC = c; else hasil.push({ k: c.k, t: c.t, s: c.s, d: besar(c.d || '') }); });
     if (kond || fisC) {   // item "fis" selalu paling akhir dari item bawaan, sama seperti urutan di CekServis
-      var fd = kond ? 'Kondisi saat diterima: ' + kond : '', ex = fisC ? (fisC.d || '').trim() : '';
+      var fd = kond ? 'Kondisi saat diterima: ' + kond : '', ex = fisC ? besar(fisC.d || '') : '';
       if (ex) fd = fd ? fd + '\n' + ex : ex;
       var fi = { k: 'fis', t: 'Kondisi Fisik dan Kelengkapan', s: fisC ? fisC.s : -1, d: fd }, at = hasil.length;
       for (var i = 0; i < hasil.length; i++) if (rank(hasil[i]) > rank(fi)) { at = i; break; }
@@ -814,7 +814,7 @@ select option{background:#150a33;color:var(--ink)}
     var e = {
       tgl: stamp(now).replace('_', ' ').replace(/(\d{2})(\d{2})$/, '$1:$2'),
       cust: besar($('cust').value), hp: rapiHp($('hp').value).trim(), cabang: $('cabang').value,
-      kerusakan: besar(kerList.join('\n')), oleh: $('oleh').value.trim(), teknisi: tek, unit: $('unit').value.trim(), sn: '',
+      kerusakan: besar(kerList.join('\n')), oleh: besar($('oleh').value), teknisi: tek, unit: besar($('unit').value), sn: '',
       spek: [], hasil: hasil,
       catatan: '', no: 1, sumber: 'web'
     };
@@ -824,9 +824,9 @@ select option{background:#150a33;color:var(--ink)}
   }
 
   function buildSelesai() {
-    var t = $('sTgl').value.slice(0, 16), isi = baris.filter(function (b) { return b.n.trim(); }), j = jumlah(), unit = $('sUnit').value.trim();
-    var e = { tgl: t.replace('T', ' '), cabang: $('sCab').value, teknisi: $('sTek').value, oleh: $('sTek').value, jenis: $('sJenis').value, unit: unit, sn: $('sSn').value.trim(), cust: besar($('sCust').value), hp: rapiHp($('sHp').value).trim(),
-      rincian: isi.map(function (b) { return [besar(b.n), String(b.j), String(b.p)]; }), penerima: $('sPen').value.trim(), catatan: $('sCat').value.trim() };
+    var t = $('sTgl').value.slice(0, 16), isi = baris.filter(function (b) { return b.n.trim(); }), j = jumlah(), unit = besar($('sUnit').value);
+    var e = { tgl: t.replace('T', ' '), cabang: $('sCab').value, teknisi: $('sTek').value, oleh: $('sTek').value, jenis: $('sJenis').value, unit: unit, sn: besar($('sSn').value), cust: besar($('sCust').value), hp: rapiHp($('sHp').value).trim(),
+      rincian: isi.map(function (b) { return [besar(b.n), String(b.j), String(b.p)]; }), penerima: besar($('sPen').value), catatan: besar($('sCat').value) };
     // nama tetap sama saat dikirim ulang; server memakainya untuk mengenali kiriman yang terulang
     return { action: 'selesai', name: t.replace('T', '_').replace(':', '') + '_nS_' + rand() + rand() + (safe(unit) ? '_' + safe(unit) : ''), json: JSON.stringify(e), ts: Date.now(), label: e.cust + ' - ' + unit + ' (selesai, Rp ' + ribu(j[0] + j[1]) + ')' };
   }

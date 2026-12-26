@@ -55,6 +55,7 @@ h2+label,.row label{margin-top:0}
 label i{color:var(--bad);font-style:normal}
 input,select,textarea{width:100%;font-size:16px;background-color:var(--field);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;min-height:48px;transition:border-color .2s,background-color .2s,box-shadow .25s}
 input::placeholder,textarea::placeholder{color:var(--dim)}
+.kap,#kerChips .chip,#perbChips .chip{text-transform:uppercase}.kap::placeholder{text-transform:none}
 textarea{resize:vertical;min-height:72px}
 select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
 select option{background:var(--sheet);color:var(--ink)}
@@ -229,9 +230,9 @@ select option{background:#150a33;color:var(--ink)}
     <div class="sec rv" style="--n:2">
       <h2>Customer dan unit</h2>
       <label for="cust">Nama customer <i>*</i></label>
-      <input id="cust" type="text" autocapitalize="words" autocomplete="name" maxlength="80"><small class="fe" data-fe="cust" role="alert"></small>
+      <input id="cust" class="kap" type="text" autocapitalize="characters" autocomplete="name" maxlength="80"><small class="fe" data-fe="cust" role="alert"></small>
       <label for="hp">No. HP / WhatsApp <i>*</i></label>
-      <input id="hp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="08xxxxxxxxxx"><small class="fe" data-fe="hp" role="alert"></small>
+      <input id="hp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0812-3456-7890"><small class="fe" data-fe="hp" role="alert"></small>
       <label for="unit">Merek / tipe laptop <i>*</i></label>
       <input id="unit" type="text" autocapitalize="characters" maxlength="80" placeholder="contoh: ASUS X441BA"><small class="fe" data-fe="unit" role="alert"></small>
     </div>
@@ -239,11 +240,11 @@ select option{background:#150a33;color:var(--ink)}
     <div class="sec rv" style="--n:3">
       <div class="lh"><h2 style="margin:0"><label for="ker" style="all:unset">Kerusakan <i style="color:var(--bad);font-style:normal">*</i></label></h2><button class="plus" type="button" data-plus="ker" aria-label="Tambah pilihan kerusakan baru" title="Tambah pilihan baru">+</button></div>
       <div class="addbox" id="addKer" hidden>
-        <input id="aKer" type="text" maxlength="60" placeholder="Pilihan kerusakan baru" aria-label="Pilihan kerusakan baru">
+        <input id="aKer" class="kap" type="text" autocapitalize="characters" maxlength="60" placeholder="Pilihan kerusakan baru" aria-label="Pilihan kerusakan baru">
         <button class="btn sm" type="button" data-addok="ker">Tambah</button>
       </div>
       <div class="chips" id="kerChips"></div>
-      <textarea id="ker" rows="2" maxlength="300" placeholder="Tambahan lain (opsional kalau sudah pilih di atas)" style="margin-top:10px"></textarea>
+      <textarea id="ker" class="kap" autocapitalize="characters" rows="2" maxlength="300" placeholder="Tambahan lain (opsional kalau sudah pilih di atas)" style="margin-top:10px"></textarea>
     </div>
 
     <div class="sec rv" style="--n:4">
@@ -301,16 +302,16 @@ select option{background:#150a33;color:var(--ink)}
       <label for="sUnit">Merek / tipe <i>*</i></label>
       <input id="sUnit" type="text" autocapitalize="characters" maxlength="80" placeholder="contoh: ASUS X441BA"><small class="fe" data-fe="sUnit" role="alert"></small>
       <label for="sCust">Nama customer <i>*</i></label>
-      <input id="sCust" type="text" autocapitalize="words" maxlength="60"><small class="fe" data-fe="sCust" role="alert"></small>
+      <input id="sCust" class="kap" type="text" autocapitalize="characters" maxlength="60"><small class="fe" data-fe="sCust" role="alert"></small>
       <label for="sHp">No. HP / WhatsApp</label>
-      <input id="sHp" type="tel" inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"><small class="fe" data-fe="sHp" role="alert"></small>
+      <input id="sHp" type="tel" inputmode="tel" maxlength="20" placeholder="0812-3456-7890"><small class="fe" data-fe="sHp" role="alert"></small>
       <p class="hint">Tanpa nomor HP, servis ini tidak dihitung untuk event.</p>
     </div>
 
     <div class="sec">
       <div class="lh"><h2 style="margin:0">Kerusakan / perbaikan dan biaya <i style="color:var(--bad);font-style:normal">*</i></h2><button class="plus" type="button" data-plus="perb" aria-label="Tambah pilihan perbaikan baru" title="Tambah pilihan baru">+</button></div>
       <div class="addbox" id="addPerb" hidden>
-        <input id="aPerb" type="text" maxlength="60" placeholder="Pilihan perbaikan baru" aria-label="Pilihan perbaikan baru">
+        <input id="aPerb" class="kap" type="text" autocapitalize="characters" maxlength="60" placeholder="Pilihan perbaikan baru" aria-label="Pilihan perbaikan baru">
         <button class="btn sm" type="button" data-addok="perb">Tambah</button>
       </div>
       <div class="chips" id="perbChips"></div>
@@ -422,6 +423,26 @@ select option{background:#150a33;color:var(--ink)}
   var cfg = { url: sget('cs_url', ''), token: sget('cs_token', '') };
 
   // ---- chips ----
+  // ---- nomor HP diberi strip saat diketik: 081234567890 -> 0812-3456-7890. Yang bukan satu nomor Indonesia dibiarkan ----
+  function rapiHp(v) {
+    v = String(v || ''); var d = v.replace(/\D/g, ''), plus = /^\s*\+/.test(v);
+    if (/[^\d\s()+.\-]/.test(v) || d.length > 15 || (plus && d.slice(0, 2) !== '62')) return v;
+    var dep = d.slice(0, 2) === '62' ? (plus ? '+62' : '62') : '', s = dep ? d.slice(2) : d, n = s.charAt(0) === '0' || !s ? 4 : s.charAt(0) === '8' ? 3 : 4;
+    return [dep, [s.slice(0, n), s.slice(n, n + 4), s.slice(n + 4)].filter(Boolean).join('-')].filter(Boolean).join(' ');
+  }
+  /* tulis ulang isian HP dengan strip, kursor tetap di angka yang sama */
+  function pasangHp(el, hapusDepan) {
+    var a = el.value, b = rapiHp(a), c = el.selectionStart; if (a === b) return;
+    var n = a.slice(0, c).replace(/[^\d+]/g, '').length, i = 0; el.value = b; if (document.activeElement !== el || c === null) return;
+    if (c >= a.length) i = b.length; else { while (i < b.length && n) if (/[\d+]/.test(b.charAt(i++))) n--; if (hapusDepan) while (/[\s\-]/.test(b.charAt(i))) i++; }
+    el.setSelectionRange(i, i);
+  }
+  // capture: dijalankan sebelum draft disimpan
+  document.addEventListener('input', function (ev) { if (ev.target.id === 'hp' || ev.target.id === 'sHp') pasangHp(ev.target, ev.inputType === 'deleteContentForward'); }, true);
+  // Nama customer dan kerusakan: tampil HURUF BESAR lewat CSS (class kap), diubah betulan saat laporan disusun. Mengubah isian
+  // selagi diketik membuat keyboard Android menggandakan huruf.
+  function besar(v) { return String(v).trim().toUpperCase(); }
+
   // base = pilihan bawaan; pilihan tambahan buatan sendiri disimpan di HP (localStorage) dengan kunci "key"
   function Chips(boxId, base, key, onChange) {
     var box = $(boxId), sel = {};
@@ -447,6 +468,7 @@ select option{background:#150a33;color:var(--ink)}
     return {
       get: function () { return all().filter(function (t) { return sel[t]; }); },
       set: function (arr) { sel = {}; (arr || []).forEach(function (t) { sel[t] = true; }); draw(); },
+      cari: function (txt) { return all().filter(function (t) { return t.toLowerCase() === String(txt).toLowerCase(); })[0] || ''; },
       add: function (txt) {
         txt = String(txt || '').trim(); if (!txt) return false;
         var ex = all().filter(function (t) { return t.toLowerCase() === txt.toLowerCase(); })[0];
@@ -562,7 +584,7 @@ select option{background:#150a33;color:var(--ink)}
   function gambarBaris() {
     $('rcList').innerHTML = baris.map(function (b, i) {
       var h = function (k, t) { return '<div><label for="rc' + k + i + '">' + t + '</label><input class="rp0" id="rc' + k + i + '" type="text" inputmode="numeric" maxlength="13" placeholder="0" data-r="' + i + '" data-k="' + k + '" value="' + (b[k] ? ribu(b[k]) : '') + '"></div>'; };
-      return '<div class="rc"><div class="nm"><input type="text" maxlength="200" data-r="' + i + '" data-k="n" placeholder="Nama perbaikan / part" aria-label="Nama perbaikan atau part" value="' + esc(b.n) + '">'
+      return '<div class="rc"><div class="nm"><input class="kap" type="text" autocapitalize="characters" maxlength="200" data-r="' + i + '" data-k="n" placeholder="Nama perbaikan / part" aria-label="Nama perbaikan atau part" value="' + esc(b.n) + '">'
         + '<button class="rm" type="button" data-rcrm="' + i + '" aria-label="Hapus ' + esc(b.n || 'baris') + '">&times;</button></div><div class="row">' + h('j', 'Biaya jasa (Rp)') + h('p', 'Biaya part (Rp)') + '</div></div>';
     }).join('');
     hitung();
@@ -594,7 +616,7 @@ select option{background:#150a33;color:var(--ink)}
     jset('cs_sdraft', d); prog();
   }
   function isiS(d) {
-    d = d || {}; SK.forEach(function (i) { $(i).value = d[i] || ''; });
+    d = d || {}; SK.forEach(function (i) { $(i).value = i === 'sHp' ? rapiHp(d[i]) : d[i] || ''; });
     tglUbah = !!d.sTgl; if (!tglUbah) $('sTgl').value = lokal(new Date());
     baris = (Array.isArray(d.baris) ? d.baris : []).map(function (b) { return { n: String(b.n || ''), j: angka(b.j), p: angka(b.p), c: String(b.c || '') }; });
     perbC.set(baris.map(function (b) { return b.c; }).filter(Boolean));
@@ -643,7 +665,7 @@ select option{background:#150a33;color:var(--ink)}
   }
   function loadDraft() {
     var d = jget('cs_draft', null); if (!d) return;
-    $('cust').value = d.cust || ''; $('hp').value = d.hp || ''; $('unit').value = d.unit || ''; $('ker').value = d.ker || ''; $('kond').value = d.kond || '';
+    $('cust').value = d.cust || ''; $('hp').value = rapiHp(d.hp); $('unit').value = d.unit || ''; $('ker').value = d.ker || ''; $('kond').value = d.kond || '';
     kerC.set(d.kerC); kondC.set(d.kondC);
     checks = (d.checks || []).filter(function (c) { return c && c.t; }); sortChecks();
   }
@@ -791,8 +813,8 @@ select option{background:#150a33;color:var(--ink)}
     }
     var e = {
       tgl: stamp(now).replace('_', ' ').replace(/(\d{2})(\d{2})$/, '$1:$2'),
-      cust: $('cust').value.trim(), hp: $('hp').value.trim(), cabang: $('cabang').value,
-      kerusakan: kerList.join('\n'), oleh: $('oleh').value.trim(), teknisi: tek, unit: $('unit').value.trim(), sn: '',
+      cust: besar($('cust').value), hp: rapiHp($('hp').value).trim(), cabang: $('cabang').value,
+      kerusakan: besar(kerList.join('\n')), oleh: $('oleh').value.trim(), teknisi: tek, unit: $('unit').value.trim(), sn: '',
       spek: [], hasil: hasil,
       catatan: '', no: 1, sumber: 'web'
     };
@@ -803,8 +825,8 @@ select option{background:#150a33;color:var(--ink)}
 
   function buildSelesai() {
     var t = $('sTgl').value.slice(0, 16), isi = baris.filter(function (b) { return b.n.trim(); }), j = jumlah(), unit = $('sUnit').value.trim();
-    var e = { tgl: t.replace('T', ' '), cabang: $('sCab').value, teknisi: $('sTek').value, oleh: $('sTek').value, jenis: $('sJenis').value, unit: unit, sn: $('sSn').value.trim(), cust: $('sCust').value.trim(), hp: $('sHp').value.trim(),
-      rincian: isi.map(function (b) { return [b.n.trim(), String(b.j), String(b.p)]; }), penerima: $('sPen').value.trim(), catatan: $('sCat').value.trim() };
+    var e = { tgl: t.replace('T', ' '), cabang: $('sCab').value, teknisi: $('sTek').value, oleh: $('sTek').value, jenis: $('sJenis').value, unit: unit, sn: $('sSn').value.trim(), cust: besar($('sCust').value), hp: rapiHp($('sHp').value).trim(),
+      rincian: isi.map(function (b) { return [besar(b.n), String(b.j), String(b.p)]; }), penerima: $('sPen').value.trim(), catatan: $('sCat').value.trim() };
     // nama tetap sama saat dikirim ulang; server memakainya untuk mengenali kiriman yang terulang
     return { action: 'selesai', name: t.replace('T', '_').replace(':', '') + '_nS_' + rand() + rand() + (safe(unit) ? '_' + safe(unit) : ''), json: JSON.stringify(e), ts: Date.now(), label: e.cust + ' - ' + unit + ' (selesai, Rp ' + ribu(j[0] + j[1]) + ')' };
   }
@@ -892,7 +914,7 @@ select option{background:#150a33;color:var(--ink)}
       if (!kosongS() && !confirm('Isian Sudah selesai yang sekarang akan diganti dengan laporan ini. Lanjut?')) return;
       var l = jget('cs_queue', []), it = l.splice(parseInt(u, 10), 1)[0]; if (!it) return;
       var e = JSON.parse(it.json); jset('cs_queue', l);
-      isiS({ sJenis: e.jenis, sSn: e.sn, sUnit: e.unit, sCust: e.cust, sHp: e.hp, sPen: e.penerima, sCat: e.catatan, sTgl: e.tgl.replace(' ', 'T'), baris: e.rincian.map(function (x) { return { n: x[0], j: x[1], p: x[2], c: x[0] }; }) });
+      isiS({ sJenis: e.jenis, sSn: e.sn, sUnit: e.unit, sCust: e.cust, sHp: e.hp, sPen: e.penerima, sCat: e.catatan, sTgl: e.tgl.replace(' ', 'T'), baris: e.rincian.map(function (x) { return { n: x[0], j: x[1], p: x[2], c: perbC.cari(x[0]) }; }) });
       pasangCab(e.cabang); $('sTek').value = e.teknisi; saveS(); pasangMode('selesai'); render(); $('g').scrollIntoView(); return;
     }
     var i = ev.target.getAttribute && ev.target.getAttribute('data-del'); if (i === null || i === undefined) return;

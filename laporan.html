@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0d12">
+<meta name="robots" content="noindex">
+<title>Server Laporan - GHUFTHA KOMPUTER</title>
+<style>
+/* Pembungkus web ServerLaporan. Di alamat Google langsung, sisa layar HP di luar web selalu putih dan tidak bisa diatur;
+   di sini warnanya mengikuti web. */
+html{height:100%;background:#0d0d12;overflow:hidden;overscroll-behavior:none}
+body{margin:0;height:100%;background:inherit;font:15px/1.5 system-ui,Roboto,Arial,sans-serif}
+iframe{position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:transparent}
+#bantu{position:fixed;left:16px;right:16px;bottom:24px;margin:auto;max-width:420px;padding:14px 16px;border-radius:12px;background:#21212d;color:#f0f0f7;text-align:center}
+#bantu a{color:#22d3ee}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<iframe id="web" title="Server Laporan" allow="clipboard-read; clipboard-write; fullscreen; web-share"></iframe>
+<div id="bantu" role="status" hidden>Web belum terbuka. <a id="langsung" target="_top">Buka lewat alamat Google</a></div>
+<script>
+(function () {
+  var WEB = 'https://script.google.com/macros/s/AKfycbyhxOZ6Jr-CmfBnGUhckO613xllx6UXOzw5rfr2_TK6s11xDbAxJkJIqqRGgGSolHT5/exec?page=server';
+  var bingkai = document.getElementById('web'), bantu = document.getElementById('bantu');
+  function warnai(w) {
+    document.documentElement.style.background = w;
+    document.querySelector('meta[name=theme-color]').content = w;
+  }
+  try { var w = localStorage.getItem('laporan_warna'); if (/^#[0-9a-f]{3,6}$/i.test(w)) warnai(w); } catch (e) {}
+  var lama = setTimeout(function () { bantu.hidden = false; }, 25000);
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    var d = e.data;
+    if (!d || d.ghuftha !== 'server-laporan' || !/^#[0-9a-f]{3,6}$/i.test(d.warna)) return;
+    clearTimeout(lama); bantu.hidden = true; warnai(d.warna);
+    try { localStorage.setItem('laporan_warna', d.warna); } catch (x) {}
+  });
+  /* HP dibuka lagi: ukuran bingkai disusun ulang, supaya tinggi dan titik sentuhnya pas lagi */
+  function susun() {
+    if (document.hidden) return;
+    bingkai.style.height = 'calc(100% - 1px)';
+    setTimeout(function () { bingkai.style.height = ''; }, 60);
+  }
+  document.addEventListener('visibilitychange', susun);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) susun(); });
+  document.getElementById('langsung').href = WEB;
+  bingkai.src = WEB;
+})();
+</script>
+</body>
+</html>

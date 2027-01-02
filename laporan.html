@@ -31,7 +31,7 @@ iframe{position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;border:0
   try { var w = localStorage.getItem('laporan_warna'); if (/^#[0-9a-f]{3,6}$/i.test(w)) warnai(w); } catch (e) {}
   var lama = setTimeout(function () { bantu.hidden = false; }, 25000);
   window.addEventListener('message', function (e) {
-    // langsung dari ServerLaporan, atau diteruskan index.html saat dibuka sebagai tab di sana
+    // langsung dari ServerLaporan, atau diteruskan index.html saat dibuka dari sana
     if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) && !(e.origin === location.origin && e.source === window.parent)) return;
     var d = e.data;
     if (d && d.ghuftha === 'server-laporan' && e.origin !== location.origin) kabar(d, e);
@@ -52,7 +52,7 @@ iframe{position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;border:0
     if (!dariBingkai(e.source)) return;
     web = e.source; asal = e.origin;
     if (d.halo) {
-      balas({ izin: izin() });
+      balas({ izin: izin(), melayang: window.parent !== window });   // melayang: ada tombol pindah di kiri bawah (index.html)
       if (tunda) { balas({ buka: tunda[1], aksi: tunda[2] ? 'status' : '' }); tunda = null; history.replaceState(null, '', location.pathname); }
     }
     if (d.minta && bisa) Notification.requestPermission().then(function () { balas({ izin: izin() }); });

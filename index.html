@@ -1096,6 +1096,18 @@ select option{background:#150a33;color:var(--ink)}
       temaLap = d.warna; if (akar.classList.contains('dilapor')) tema.content = temaLap;
       bingkai.contentWindow.postMessage({ ghuftha: 'server-laporan', warna: d.warna }, location.origin);
     });
+    // notifikasi ServerLaporan: jumlah yang belum dibaca di tab, dan pindah ke tab itu saat notifikasinya dipencet
+    window.addEventListener('message', function (e) {
+      var d = e.data; if (!bingkai || e.source !== bingkai.contentWindow || e.origin !== location.origin || !d || d.ghuftha !== 'jumlah-notif') return;
+      var b = document.querySelector('[data-tab=laporan]'); b.textContent = 'Laporan servis' + (d.n > 0 ? ' (' + (d.n > 99 ? '99+' : +d.n) + ')' : '');
+    });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', function (e) {
+        if (!e.data || e.data.ghuftha !== 'klik-notif' || akar.classList.contains('dilapor')) return;
+        try { history.pushState(null, '', '#laporan'); } catch (x) { } buka(true);
+      });
+      if (navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
+    }
     try { history.scrollRestoration = 'manual'; } catch (e) { }   // posisi gulir diatur di buka()
     akar.classList.add('bertab'); dariAlamat();
   })();

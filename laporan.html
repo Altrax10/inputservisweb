@@ -34,10 +34,42 @@ iframe{position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;border:0
     // langsung dari ServerLaporan, atau diteruskan index.html saat dibuka sebagai tab di sana
     if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) && !(e.origin === location.origin && e.source === window.parent)) return;
     var d = e.data;
+    if (d && d.ghuftha === 'server-laporan' && e.origin !== location.origin) kabar(d, e);
     if (!d || d.ghuftha !== 'server-laporan' || !/^#[0-9a-f]{3,6}$/i.test(d.warna)) return;
     clearTimeout(lama); bantu.hidden = true; warnai(d.warna);
     try { localStorage.setItem('laporan_warna', d.warna); } catch (x) {}
   });
+  /* ---------- notifikasi perangkat ----------
+     Web ServerLaporan ada di bingkai milik Google, dan browser melarang bingkai memunculkan notifikasi sendiri.
+     Jadi halaman ini yang memunculkannya. Isinya tidak disimpan di sini. */
+  var bisa = 'Notification' in window && 'serviceWorker' in navigator, web = null, asal = '', daftarSw = null;
+  var judul = document.title, tunda = /^#buka=([\w.-]{1,140})(&status)?$/.exec(location.hash);
+  if (bisa) daftarSw = navigator.serviceWorker.register('sw.js').catch(function () { bisa = false; return null; });
+  function izin() { return !bisa ? 'tidak' : Notification.permission === 'granted' ? 'ya' : Notification.permission === 'denied' ? 'tolak' : 'tanya'; }
+  function balas(o) { if (!web) return; o.ghuftha = 'laporan-induk'; try { web.postMessage(o, asal); } catch (x) {} }
+  function dariBingkai(w) { for (var i = 0; w && i < 8; i++) { if (w === bingkai.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; }
+  function kabar(d, e) {
+    if (!dariBingkai(e.source)) return;
+    web = e.source; asal = e.origin;
+    if (d.halo) {
+      balas({ izin: izin() });
+      if (tunda) { balas({ buka: tunda[1], aksi: tunda[2] ? 'status' : '' }); tunda = null; history.replaceState(null, '', location.pathname); }
+    }
+    if (d.minta && bisa) Notification.requestPermission().then(function () { balas({ izin: izin() }); });
+    if (typeof d.jumlah === 'number') {
+      document.title = (d.jumlah ? '(' + d.jumlah + ') ' : '') + judul;
+      if (window.parent !== window) window.parent.postMessage({ ghuftha: 'jumlah-notif', n: d.jumlah }, location.origin);
+      if (navigator.setAppBadge) (d.jumlah ? navigator.setAppBadge(d.jumlah) : navigator.clearAppBadge()).catch(function () {});
+    }
+    if (Array.isArray(d.notif) && izin() === 'ya') navigator.serviceWorker.ready.then(function (r) {
+      d.notif.slice(0, 5).forEach(function (n) {
+        r.showNotification(String(n.judul), { body: String(n.isi || ''), tag: 'gh-' + n.tag, renotify: true, lang: 'id', icon: 'ikon-192.png', badge: 'ikon-badge.png', vibrate: [80, 60, 80],
+          data: { buka: n.buka || '' }, actions: n.buka ? [{ action: 'buka', title: 'Buka laporan' }].concat(n.status ? [{ action: 'status', title: 'Update status' }] : []) : [] });
+      });
+    });
+  }
+  if (bisa) navigator.serviceWorker.addEventListener('message', function (e) { var d = e.data; if (d && d.ghuftha === 'klik-notif' && d.buka) balas({ buka: d.buka, aksi: d.aksi }); });
+  if (bisa && navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
   /* HP dibuka lagi: ukuran bingkai disusun ulang, supaya tinggi dan titik sentuhnya pas lagi */
   function susun() {
     if (document.hidden) return;

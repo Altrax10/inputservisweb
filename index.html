@@ -53,7 +53,7 @@ h2+label,.row label{margin-top:0}
 label i{color:var(--bad);font-style:normal}
 input,select,textarea{width:100%;font-size:16px;background-color:var(--field);border:1.5px solid transparent;border-radius:14px;padding:12px 14px;min-height:48px;transition:border-color .2s,background-color .2s,box-shadow .25s}
 input::placeholder,textarea::placeholder{color:var(--dim)}
-.kap,#kerChips .chip,#kondChips .chip,#perbChips .chip{text-transform:uppercase}.kap::placeholder{text-transform:none}
+.kap,.rsk .chip,#kerChips .chip,#kondChips .chip,#perbChips .chip{text-transform:uppercase}.kap::placeholder{text-transform:none}
 textarea{resize:vertical;min-height:72px}
 select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
 select option{background:var(--sheet);color:var(--ink)}
@@ -120,6 +120,9 @@ input.bad,select.bad,textarea.bad{border-color:var(--bad)!important;animation:sh
 .mode button{min-height:48px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:14px;transition:background-color .2s,color .2s}
 @media (max-width:380px){.mode button{font-size:13px;padding:0 2px}}
 .mode button[aria-pressed="true"]{background:var(--gradf);color:var(--onpri)}
+.lap{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin-bottom:14px;border:1px solid var(--line);border-radius:16px;background:var(--field);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:14px;text-decoration:none;transition:background-color .2s,border-color .2s}
+.lap:hover{background:var(--line);border-color:var(--cy)}
+.lap svg{width:18px;height:18px;fill:none;stroke:var(--cy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rc{background:var(--field);border-radius:18px;padding:14px}
 .rc .nm{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.rc .rm{margin:0 -6px 0 0}
 .rc input{background-color:var(--sheet)}
@@ -195,6 +198,7 @@ select option{background:#150a33;color:var(--ink)}
     <button type="button" data-mode="selesai" aria-pressed="false">Sudah selesai</button>
     <button type="button" data-mode="ambil" aria-pressed="false">Ambil servis</button>
   </div>
+  <a class="lap" id="lap" href="laporan.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Laporan servis</a>
 
   <form class="sheet" id="f" novalidate autocomplete="off">
     <div class="sec rv" style="--n:1">
@@ -354,11 +358,12 @@ select option{background:#150a33;color:var(--ink)}
 (function () {
   'use strict';
   var BRAND = 'Ghuftha Computer';
-  var KER_CHIPS = ['Mati total', 'Tidak bisa charge', 'Layar bergaris / blank', 'Lemot / hang', 'Bootloop / tidak masuk Windows', 'Panas / kipas bising', 'Keyboard / touchpad error', 'Baterai drop', 'Install ulang'];
+  var KER_CHIPS = ['Mati total', 'Tidak bisa charge', 'Layar bergaris / blank', 'Layar whitespot', 'Lemot / hang', 'Bootloop / tidak masuk Windows', 'Panas / kipas bising', 'Keyboard / touchpad error', 'Baterai drop', 'Install ulang'];
   var KOND_CHIPS = ['Mulus', 'Ada baret / lecet', 'Layar retak', 'Engsel longgar / patah', 'Baut hilang', 'Bekas cairan', 'Dengan charger', 'Tanpa charger', 'Dengan tas'];
   var PERB_CHIPS = ['Install ulang Windows', 'Install Office', 'Cleaning', 'Repasta', 'Ganti baterai', 'Ganti SSD', 'Tambah RAM', 'Ganti LCD', 'Ganti keyboard', 'Ganti charger', 'Ganti kipas', 'Perbaikan engsel', 'Perbaikan mati total', 'Perbaikan charging'];
   var STD = [['bat', 'Baterai'], ['ssd', 'SSD / Storage'], ['kb', 'Keyboard'], ['cam', 'Kamera'], ['spk', 'Speaker'], ['mic', 'Mikrofon'], ['tp', 'Touchpad / Klik'], ['lcd', 'Layar (dead pixel)'], ['tch', 'Layar sentuh'], ['fis', 'Kondisi Fisik dan Kelengkapan']];
   var STD_OFF = { tch: 1 };   // sama seperti CekServis: Layar sentuh tidak dicentang secara bawaan
+  var RUSAK = { lcd: ['Whitespot', 'Dead pixel'] };   // kerusakan yang tinggal dipencet; tersimpan sebagai keterangan pengecekan itu
   function rank(c) { for (var i = 0; i < STD.length; i++) if (STD[i][0] === c.k) return i; return 100; }
   function sortChecks() { checks.sort(function (a, b) { return rank(a) - rank(b); }); }
   var ICON = { kb: '⌨️', cam: '📷', spk: '🔊', mic: '🎙️', tp: '🖱️', lcd: '🖥️', fis: '🧰', tch: '👆', bat: '🔋', ssd: '💾' };
@@ -469,6 +474,11 @@ select option{background:#150a33;color:var(--ink)}
   function rand() { return Math.random().toString(36).replace(/[^a-z0-9]/g, '').substring(0, 4) || 'x'; }
   function hasCheck(k) { return checks.some(function (c) { return c.k === k; }); }
   var seen = {};
+  function potong(d) { return String(d || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+  function adaRusak(c, t) { return potong(c.d).some(function (x) { return besar(x) === besar(t); }); }
+  function tandaiRusak(c, kartu) {
+    Array.prototype.forEach.call(kartu.querySelectorAll('[data-rsk]'), function (b) { b.setAttribute('aria-pressed', adaRusak(c, b.getAttribute('data-rsk')) ? 'true' : 'false'); });
+  }
   function renderChecks() {
     var nn = 0;
     $('cList').innerHTML = checks.length ? checks.map(function (c, i) {
@@ -476,6 +486,7 @@ select option{background:#150a33;color:var(--ink)}
       return '<div class="res st-' + c.s + (isNew ? ' new' : '') + '" style="--n:' + (isNew ? nn++ : 0) + '"><div class="hd"><i class="dot"></i><div class="tt">' + esc(c.t) + '</div>' +
         '<button class="rm" type="button" data-rm="' + i + '" aria-label="Hapus ' + esc(c.t) + '">&times;</button></div>' +
         '<div class="seg" style="--i:' + SORDER.indexOf(c.s) + '">' + SORDER.map(function (s) { return '<button type="button" data-i="' + i + '" data-s="' + s + '" aria-pressed="' + (c.s === s ? 'true' : 'false') + '">' + SB[s] + '</button>'; }).join('') + '</div>' +
+        (RUSAK[c.k] ? '<div class="chips rsk">' + RUSAK[c.k].map(function (t) { return '<button type="button" class="chip" data-i="' + i + '" data-rsk="' + t + '" aria-pressed="' + adaRusak(c, t) + '">' + t + '</button>'; }).join('') + '</div>' : '') +
         '<input class="d kap" type="text" autocapitalize="characters" maxlength="200" data-d="' + i + '" placeholder="Keterangan (opsional)" value="' + esc(c.d || '') + '"></div>';
     }).join('') : '<div class="empty">Belum ada hasil pengecekan. Ketuk tombol di bawah untuk menambah.</div>';
     var left = STD.filter(function (x) { return !hasCheck(x[0]); });
@@ -506,6 +517,16 @@ select option{background:#150a33;color:var(--ink)}
       setTimeout(function () { var j = checks.indexOf(obj); if (j >= 0) { delete seen[obj.k]; checks.splice(j, 1); } renderChecks(); saveDraft(); }, 190);
       return;
     }
+    var rs = t.getAttribute('data-rsk');
+    if (rs) {
+      var cr = checks[parseInt(t.getAttribute('data-i'), 10)], kr = t.closest('.res'); if (!cr) return;
+      var pasang = !adaRusak(cr, rs), isi = potong(cr.d).filter(function (x) { return besar(x) !== besar(rs); });
+      if (pasang) isi.push(rs);
+      if (isi.join(', ').length > 200) { toast('Keterangan sudah penuh.'); return; }
+      cr.d = isi.join(', '); kr.querySelector('input.d').value = cr.d; tandaiRusak(cr, kr);
+      if (pasang && cr.s !== 0) kr.querySelector('[data-s="0"]').click(); else saveDraft();   // ada kerusakan = Bermasalah
+      return;
+    }
     if (s !== null && s !== '') {
       var i = parseInt(t.getAttribute('data-i'), 10), v = parseInt(s, 10);
       if (!checks[i]) return;
@@ -519,7 +540,7 @@ select option{background:#150a33;color:var(--ink)}
   });
   $('cList').addEventListener('input', function (ev) {
     var d = ev.target.getAttribute && ev.target.getAttribute('data-d'); if (d === null || d === undefined) return;
-    var c = checks[parseInt(d, 10)]; if (c) { c.d = ev.target.value; saveDraft(); }
+    var c = checks[parseInt(d, 10)]; if (c) { c.d = ev.target.value; tandaiRusak(c, ev.target.closest('.res')); saveDraft(); }
   });
 
   var CIRC = 94.25, mode = 'baru';
@@ -607,6 +628,9 @@ select option{background:#150a33;color:var(--ink)}
   SK.concat(['sCab', 'sTek']).forEach(function (i) {
     ['input', 'change'].forEach(function (t) { $(i).addEventListener(t, function () { if (i === 'sTgl') tglUbah = true; $(i).classList.remove('bad'); fe(i, ''); saveS(); }); });
   });
+
+  // di aplikasi Android, Server laporan sudah punya tab sendiri di bawah
+  if (/GhufthaApk/.test(navigator.userAgent)) $('lap').hidden = true;
 
   function pasangMode(m) {
     mode = m; sset('cs_mode', m);

@@ -19,7 +19,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 button,select{cursor:pointer}
 :focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 [hidden]{display:none!important}
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html.bertab{--tb:calc(48px + env(safe-area-inset-top,0px));scroll-padding-top:calc(var(--tb) + 64px)}
+#tabs{position:sticky;top:0;z-index:6;display:none;height:var(--tb);padding-top:env(safe-area-inset-top,0px);background:#0d0d12;border-bottom:1px solid var(--line)}
+.bertab #tabs{display:flex}.bertab header{padding-top:12px}
+#tabs button{flex:1;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;background:transparent;color:var(--mut);font-weight:600;font-size:14px}
+#tabs button[aria-selected="true"]{color:var(--cy);border-bottom-color:var(--cy)}#tabs button:focus-visible{outline-offset:-3px}
+#lapor{position:fixed;left:0;top:var(--tb);width:100%;height:calc(100% - var(--tb));height:calc(100dvh - var(--tb));border:0;z-index:4;background:#0d0d12;visibility:hidden}
+.dilapor{overflow:hidden}.dilapor #lapor{visibility:visible}.dilapor body>header,.dilapor main,.dilapor #toast{display:none}
+header{position:sticky;top:var(--tb,0px);z-index:5;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 header .t{flex:1;min-width:0}
 .brand{font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.01em;line-height:1.2}
 header small{display:block;font-size:12px;color:var(--mut)}
@@ -120,9 +127,6 @@ input.bad,select.bad,textarea.bad{border-color:var(--bad)!important;animation:sh
 .mode button{min-height:48px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:14px;transition:background-color .2s,color .2s}
 @media (max-width:380px){.mode button{font-size:13px;padding:0 2px}}
 .mode button[aria-pressed="true"]{background:var(--gradf);color:var(--onpri)}
-.lap{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin-bottom:14px;border:1px solid var(--line);border-radius:16px;background:var(--field);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:14px;text-decoration:none;transition:background-color .2s,border-color .2s}
-.lap:hover{background:var(--line);border-color:var(--cy)}
-.lap svg{width:18px;height:18px;fill:none;stroke:var(--cy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rc{background:var(--field);border-radius:18px;padding:14px}
 .rc .nm{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.rc .rm{margin:0 -6px 0 0}
 .rc input{background-color:var(--sheet)}
@@ -175,6 +179,10 @@ select option{background:#150a33;color:var(--ink)}
 </style>
 </head>
 <body>
+<div id="tabs" role="tablist" aria-label="Halaman">
+  <button type="button" role="tab" data-tab="input" aria-selected="true">Input servis</button>
+  <button type="button" role="tab" data-tab="laporan" aria-selected="false">Laporan servis</button>
+</div>
 <header>
   <div class="t"><div class="brand">Input servis</div><small id="brand">Ghuftha Computer</small></div>
   <div class="prog" id="ring" role="img" aria-label="Kolom wajib terisi 0 dari 6"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e040fb"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle class="tr" cx="18" cy="18" r="15"/><circle class="pr" id="ringC" cx="18" cy="18" r="15"/></svg><span id="pc" aria-hidden="true">0/4</span></div>
@@ -198,7 +206,6 @@ select option{background:#150a33;color:var(--ink)}
     <button type="button" data-mode="selesai" aria-pressed="false">Sudah selesai</button>
     <button type="button" data-mode="ambil" aria-pressed="false">Ambil servis</button>
   </div>
-  <a class="lap" id="lap" href="laporan.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Laporan servis</a>
 
   <form class="sheet" id="f" novalidate autocomplete="off">
     <div class="sec rv" style="--n:1">
@@ -629,9 +636,6 @@ select option{background:#150a33;color:var(--ink)}
     ['input', 'change'].forEach(function (t) { $(i).addEventListener(t, function () { if (i === 'sTgl') tglUbah = true; $(i).classList.remove('bad'); fe(i, ''); saveS(); }); });
   });
 
-  // di aplikasi Android, Server laporan sudah punya tab sendiri di bawah
-  if (/GhufthaApk/.test(navigator.userAgent)) $('lap').hidden = true;
-
   function pasangMode(m) {
     mode = m; sset('cs_mode', m);
     Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
@@ -1054,6 +1058,47 @@ select option{background:#150a33;color:var(--ink)}
     });
   });
   prog();
+
+  // ---- tab Input servis / Laporan servis, sama seperti di aplikasi Android ----
+  // Di aplikasi Android tidak ditampilkan karena tabnya sudah ada di sana. Laporan baru dimuat saat tabnya dibuka,
+  // lalu dibiarkan hidup supaya tidak memuat ulang setiap pindah tab.
+  if (!/GhufthaApk/.test(navigator.userAgent)) (function () {
+    var akar = document.documentElement, bingkai = null, gulir = 0, temaLap = '#0d0d12';
+    var tema = document.querySelector('meta[name=theme-color]'), temaInput = tema.content, judulInput = document.title;
+    function buka(lap) {
+      if (lap === akar.classList.contains('dilapor')) return;
+      if (lap) {
+        gulir = window.pageYOffset;
+        if (document.activeElement) document.activeElement.blur();
+        if (!bingkai) {
+          bingkai = document.createElement('iframe'); bingkai.id = 'lapor'; bingkai.title = 'Laporan servis';
+          bingkai.allow = 'clipboard-read; clipboard-write; fullscreen; web-share'; bingkai.src = 'laporan.html';
+          document.body.appendChild(bingkai);
+        }
+      }
+      akar.classList.toggle('dilapor', lap);
+      if (!lap) window.scrollTo({ top: gulir, behavior: 'instant' });
+      tema.content = lap ? temaLap : temaInput; document.title = lap ? 'Laporan servis - Ghuftha Computer' : judulInput;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-selected', (b.getAttribute('data-tab') === 'laporan') === lap ? 'true' : 'false'); });
+    }
+    function dariAlamat() { buka(location.hash === '#laporan'); }
+    $('tabs').addEventListener('click', function (ev) {
+      var t = ev.target.getAttribute('data-tab'); if (!t) return;
+      var lap = t === 'laporan'; if (lap === akar.classList.contains('dilapor')) return;
+      try { history.pushState(null, '', lap ? '#laporan' : location.pathname + location.search); } catch (e) { }
+      buka(lap);
+    });
+    window.addEventListener('popstate', dariAlamat);
+    // ServerLaporan mengirim warnanya ke jendela paling atas; teruskan ke laporan.html yang menunggunya
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (!bingkai || !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !d || d.ghuftha !== 'server-laporan' || !/^#[0-9a-f]{3,6}$/i.test(d.warna)) return;
+      temaLap = d.warna; if (akar.classList.contains('dilapor')) tema.content = temaLap;
+      bingkai.contentWindow.postMessage({ ghuftha: 'server-laporan', warna: d.warna }, location.origin);
+    });
+    try { history.scrollRestoration = 'manual'; } catch (e) { }   // posisi gulir diatur di buka()
+    akar.classList.add('bertab'); dariAlamat();
+  })();
 
   // ---- layar PIN ----
   function kunci(pesan) {
